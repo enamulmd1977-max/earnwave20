@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnWave - Earn Rewards</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:25px;font-weight:bold;color:#42e6a4}
+.card{background:#171f35;border:1px solid #293650;border-radius:16px;padding:20px;margin-bottom:16px}
+.balance{background:linear-gradient(120deg,#087f68,#164c86)}
+.balance h1{font-size:34px;margin:10px 0}
+button{border:0;border-radius:10px;padding:13px;background:#42e6a4;color:#071b18;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.task{background:#171f35;border:1px solid #293650;border-radius:13px;padding:16px}
+.task button{width:100%;margin-top:12px}
+.muted{color:#aab5ca;font-size:13px}
+nav{display:flex;justify-content:space-around;background:#171f35;padding:15px;border-radius:14px;margin-top:20px}
+nav a{color:#42e6a4;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">⚡ EarnWave</div>
+ <div id="username">Welcome!</div>
+</header>
+
+<div class="card balance">
+ <div>Your Demo Balance</div>
+ <h1>৳ 0.00</h1>
+ <div class="muted">Complete verified tasks to earn rewards.</div>
+</div>
+
+<div class="grid">
+ <div class="card">
+  <div class="muted">Total Earnings</div>
+  <h2>৳ 0.00</h2>
+ </div>
+ <div class="card">
+  <div class="muted">Completed Ads</div>
+  <h2>0</h2>
+ </div>
+</div>
+
+<h3>🎯 Earn Rewards</h3>
+<div class="card task">
+ <h3>📺 Watch Video Ads</h3>
+ <p class="muted">Watch eligible video advertisements.</p>
+ <button onclick="comingSoon()">Watch Ads</button>
+</div>
+
+<div class="card task">
+ <h3>🖼️ Banner Ads</h3>
+ <p class="muted">View available banner campaigns.</p>
+ <button onclick="comingSoon()">View Banners</button>
+</div>
+
+<div class="card task">
+ <h3>🎁 Special Offers</h3>
+ <p class="muted">Explore available promotional offers.</p>
+ <button onclick="comingSoon()">View Offers</button>
+</div>
+
+<div class="card">
+ <h3>💳 Withdraw</h3>
+ <p class="muted">Withdrawal options: bKash, Nagad and USDT.</p>
+ <button onclick="comingSoon()">Request Withdrawal</button>
+</div>
+
+<nav>
+ <a href="#">Home</a>
+ <a href="#" onclick="comingSoon()">Tasks</a>
+ <a href="#" onclick="comingSoon()">Wallet</a>
+ <a href="#" onclick="comingSoon()">Profile</a>
+</nav>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+const user = tg.initDataUnsafe?.user;
+if(user){
+ document.getElementById("username").textContent =
+ "Hi, " + (user.first_name || "User");
+}
+
+function comingSoon(){
+ tg.showAlert("This feature will be activated after backend setup.");
+}
+</script>
+</body>
+</html>
