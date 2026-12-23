@@ -172,6 +172,49 @@ function withdraw(){
 
 function home(){
  window.scrollTo({top:0,behavior:"smooth"});
+
+async function loadCampaigns() {
+  const list = document.getElementById("campaignList");
+
+  try {
+    const response = await fetch("/api/campaigns");
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error("Tasks could not load");
+    }
+
+    if (!result.campaigns.length) {
+      list.textContent = "No tasks available right now.";
+      return;
+    }
+
+    list.innerHTML = "";
+
+    result.campaigns.forEach(task => {
+      const card = document.createElement("div");
+      card.className = "action";
+
+      const title = document.createElement("strong");
+      title.textContent = task.title;
+
+      const description = document.createElement("p");
+      description.textContent = task.description || "Complete this task";
+
+      const reward = document.createElement("p");
+      reward.textContent = "Reward: ৳" + Number(task.reward || 0).toFixed(2);
+
+      card.append(title, description, reward);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Task loading error:", error);
+    list.textContent = "Tasks could not load. Please try again.";
+  }
+}
+
+loadCampaigns();
 }// Register Telegram user in Supabase
 (async () => {
   try {
