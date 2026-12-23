@@ -88,29 +88,35 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: "User registration failed" });
     }
 
-  const userResponse = await fetch(
-  `${supabaseUrl}/rest/v1/users?id=eq.${user.id}&select=id,first_name,username,balance,total_earned`,
-  {
-    headers: {
-      apikey: supabaseKey,
-      Authorization: `Bearer ${supabaseKey}`
+    const userResponse = await fetch(
+      `${supabaseUrl}/rest/v1/users?id=eq.${user.id}&select=id,first_name,username,balance,total_earned`,
+      {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`
+        }
+      }
+    );
+
+    if (!userResponse.ok) {
+      return res.status(500).json({ error: "Could not load user balance" });
     }
+
+    const users = await userResponse.json();
+    const savedUser = users[0];
+
+    if (!savedUser) {
+      return res.status(404).json({ error: "User not found" });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      user: savedUser,
+      message: "Telegram user verified and registered"
+    });
+
+  } catch (error) {
+    console.error("User API error:", error);
+    return res.status(500).json({ error: "Server error" });
   }
-);
-
-if (!userResponse.ok) {
-  return res.status(500).json({ error: "Could not load user balance" });
 }
-
-const users = await userResponse.json();
-const savedUser = users[0];
-
-if (!savedUser) {
-  return res.status(404).json({ error: "User not found" });
-}
-
-return res.status(200).json({
-  ok: true,
-  user: savedUser,
-  message: "Telegram user verified and registered"
-});
