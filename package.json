@@ -2,5 +2,8 @@
   "name": "earnwave20",
   "version": "1.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "build": "echo Build complete"
+  }
 }
