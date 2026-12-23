@@ -170,7 +170,30 @@ function withdraw(){
 
 function home(){
  window.scrollTo({top:0,behavior:"smooth"});
-}
+}// Register Telegram user in Supabase
+(async () => {
+  try {
+    const response = await fetch("/api/me", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        initData: tg.initData
+      })
+    });
+
+    const result = await response.json();
+
+    if (result.ok) {
+      console.log("EarnWave user registered:", result.user);
+    } else {
+      console.error("Registration failed:", result.error);
+    }
+  } catch (error) {
+    console.error("Registration error:", error);
+  }
+})();
 </script>
 </body>
 </html>
