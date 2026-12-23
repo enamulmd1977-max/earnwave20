@@ -102,7 +102,7 @@ nav button.active{color:#42e6b5}
   <div class="emoji">🎬</div><strong>Watch Ads</strong>
   <p>Watch & Earn</p>
  </div>
- <div class="action" onclick="showMessage('Tasks will appear when admin publishes campaigns.')">
+ <div class="action" onclick="loadCampaigns(); document.getElementById('campaignList').scrollIntoView({behavior:'smooth'});">
   <div class="emoji">🎯</div><strong>Daily Tasks</strong>
   <p>Complete Tasks</p>
  </div>
