@@ -1,97 +1,177 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarnWave - Earn Rewards</title>
+<title>EarnWave - Earn More</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.logo{font-size:25px;font-weight:bold;color:#42e6a4}
-.card{background:#171f35;border:1px solid #293650;border-radius:16px;padding:20px;margin-bottom:16px}
-.balance{background:linear-gradient(120deg,#087f68,#164c86)}
-.balance h1{font-size:34px;margin:10px 0}
-button{border:0;border-radius:10px;padding:13px;background:#42e6a4;color:#071b18;font-weight:bold;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.task{background:#171f35;border:1px solid #293650;border-radius:13px;padding:16px}
-.task button{width:100%;margin-top:12px}
-.muted{color:#aab5ca;font-size:13px}
-nav{display:flex;justify-content:space-around;background:#171f35;padding:15px;border-radius:14px;margin-top:20px}
-nav a{color:#42e6a4;text-decoration:none;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#080f20;color:#fff;
+ padding:18px 16px 95px;
+ max-width:520px;margin:auto;
+}
+.header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 25px}
+.logo{font-size:25px;font-weight:800;color:#42e6b5}
+.logo span{color:#fff}
+.profile{background:#17243b;padding:10px 14px;border-radius:30px;font-size:13px}
+.welcome{font-size:14px;color:#a6b4ca;margin-bottom:7px}
+h2{font-size:23px;margin-bottom:18px}
+.wallet{
+ background:linear-gradient(135deg,#146b68,#173e67,#263c82);
+ padding:24px;border-radius:23px;
+ box-shadow:0 12px 35px #0005;
+}
+.wallet small{color:#c6e9e4}
+.amount{font-size:35px;font-weight:800;margin:13px 0}
+.wallet-bottom{display:flex;justify-content:space-between;font-size:12px;color:#d0e5e8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 25px}
+.stat{background:#121e34;padding:17px;border-radius:17px}
+.stat small{color:#9aabc3;font-size:12px}
+.stat strong{display:block;font-size:20px;margin-top:9px}
+.section-title{font-size:18px;margin:24px 0 14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{
+ background:#142139;border:1px solid #243451;
+ border-radius:17px;padding:18px 12px;
+ text-align:center;cursor:pointer;
+}
+.action .emoji{font-size:25px;margin-bottom:9px}
+.action strong{font-size:14px}
+.action p{font-size:11px;color:#9aabc3;margin-top:6px}
+.referral{
+ background:linear-gradient(135deg,#173c43,#172b4c);
+ border:1px solid #285b5b;padding:19px;
+ border-radius:19px;margin-top:15px;
+}
+.referral p{font-size:12px;color:#b3c9d2;margin:9px 0}
+.ref-link{background:#0c182b;padding:12px;border-radius:10px;
+ font-size:11px;word-break:break-all;color:#50e6ba}
+.btn{
+ width:100%;border:0;border-radius:12px;padding:13px;
+ background:#42e6b5;color:#061b20;font-weight:800;
+ margin-top:12px;cursor:pointer
+}
+.notice{color:#8092aa;font-size:11px;text-align:center;margin-top:24px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101b30;border-top:1px solid #25334c;
+ display:flex;justify-content:space-around;
+ padding:13px 5px;max-width:520px;margin:auto;
+}
+nav button{background:none;border:0;color:#9cabc2;font-size:11px;cursor:pointer}
+nav span{display:block;font-size:20px;margin-bottom:5px}
+nav button.active{color:#42e6b5}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">⚡ EarnWave</div>
- <div id="username">Welcome!</div>
+
+<header class="header">
+ <div class="logo">Earn<span>Wave</span> 🌊</div>
+ <div class="profile" id="username">👤 Loading...</div>
 </header>
 
-<div class="card balance">
- <div>Your Demo Balance</div>
- <h1>৳ 0.00</h1>
- <div class="muted">Complete verified tasks to earn rewards.</div>
-</div>
+<p class="welcome">Welcome back 👋</p>
+<h2>Let's earn today!</h2>
 
-<div class="grid">
- <div class="card">
-  <div class="muted">Total Earnings</div>
-  <h2>৳ 0.00</h2>
+<section class="wallet">
+ <small>Available Balance</small>
+ <div class="amount">৳ <span id="balance">0.00</span></div>
+ <div class="wallet-bottom">
+  <span>💎 Your Wallet</span>
+  <span>EarnWave</span>
  </div>
- <div class="card">
-  <div class="muted">Completed Ads</div>
-  <h2>0</h2>
+</section>
+
+<div class="stats">
+ <div class="stat">
+  <small>Total Earnings</small>
+  <strong>৳ <span id="earned">0.00</span></strong>
+ </div>
+ <div class="stat">
+  <small>Total Referrals</small>
+  <strong id="referrals">0</strong>
  </div>
 </div>
 
-<h3>🎯 Earn Rewards</h3>
-<div class="card task">
- <h3>📺 Watch Video Ads</h3>
- <p class="muted">Watch eligible video advertisements.</p>
- <button onclick="comingSoon()">Watch Ads</button>
+<h3 class="section-title">⚡ Earn Rewards</h3>
+<div class="actions">
+ <div class="action" onclick="showMessage('Video Ads will be available after ad provider setup.')">
+  <div class="emoji">🎬</div><strong>Watch Ads</strong>
+  <p>Watch & Earn</p>
+ </div>
+ <div class="action" onclick="showMessage('Tasks will appear when admin publishes campaigns.')">
+  <div class="emoji">🎯</div><strong>Daily Tasks</strong>
+  <p>Complete Tasks</p>
+ </div>
+ <div class="action" onclick="showMessage('Daily bonus is coming soon!')">
+  <div class="emoji">🎁</div><strong>Daily Bonus</strong>
+  <p>Bonus Rewards</p>
+ </div>
+ <div class="action" onclick="withdraw()">
+  <div class="emoji">💸</div><strong>Withdraw</strong>
+  <p>Cash Out</p>
+ </div>
 </div>
 
-<div class="card task">
- <h3>🖼️ Banner Ads</h3>
- <p class="muted">View available banner campaigns.</p>
- <button onclick="comingSoon()">View Banners</button>
+<h3 class="section-title">👥 Invite Friends</h3>
+<div class="referral">
+ <h3>Earn Together!</h3>
+ <p>Invite your friends and grow your rewards.</p>
+ <div class="ref-link" id="refLink">Loading referral link...</div>
+ <button class="btn" onclick="copyReferral()">Copy Referral Link</button>
 </div>
 
-<div class="card task">
- <h3>🎁 Special Offers</h3>
- <p class="muted">Explore available promotional offers.</p>
- <button onclick="comingSoon()">View Offers</button>
-</div>
-
-<div class="card">
- <h3>💳 Withdraw</h3>
- <p class="muted">Withdrawal options: bKash, Nagad and USDT.</p>
- <button onclick="comingSoon()">Request Withdrawal</button>
-</div>
+<p class="notice">EarnWave • Your rewards journey starts here 🌊</p>
 
 <nav>
- <a href="#">Home</a>
- <a href="#" onclick="comingSoon()">Tasks</a>
- <a href="#" onclick="comingSoon()">Wallet</a>
- <a href="#" onclick="comingSoon()">Profile</a>
+ <button class="active" onclick="home()"><span>🏠</span>Home</button>
+ <button onclick="showMessage('Tasks coming soon')"><span>🎯</span>Tasks</button>
+ <button onclick="showMessage('Referral dashboard coming soon')"><span>👥</span>Refer</button>
+ <button onclick="withdraw()"><span>💳</span>Wallet</button>
 </nav>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
 
-const user = tg.initDataUnsafe?.user;
-if(user){
- document.getElementById("username").textContent =
- "Hi, " + (user.first_name || "User");
+const user = tg?.initDataUnsafe?.user;
+const botUsername = "earnwave20_bot";
+
+document.getElementById("username").textContent =
+ user ? "👤 " + (user.username || user.first_name) : "👤 Guest";
+
+const referral = user
+ ? `https://t.me/${botUsername}?start=ref_${user.id}`
+ : "Open inside Telegram to get your link";
+
+document.getElementById("refLink").textContent = referral;
+
+function showMessage(message){
+ if(tg?.showAlert) tg.showAlert(message);
+ else alert(message);
 }
 
-function comingSoon(){
- tg.showAlert("This feature will be activated after backend setup.");
+function copyReferral(){
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(referral)
+   .then(()=>showMessage("Referral link copied!"));
+ }else{
+  showMessage(referral);
+ }
+}
+
+function withdraw(){
+ showMessage("Withdrawal system is coming soon. Please wait for activation.");
+}
+
+function home(){
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 </script>
 </body>
 </html>
+
