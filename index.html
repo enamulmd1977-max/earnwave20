@@ -185,9 +185,12 @@ function home(){
 
     const result = await response.json();
 
-    if (result.ok) {
-      console.log("EarnWave user registered:", result.user);
-    } else {
+   if (result.ok) {
+  console.log("EarnWave user registered:", result.user);
+
+  document.getElementById("balance").textContent =
+    Number(result.user.balance || 0).toFixed(2);
+}else {
       console.error("Registration failed:", result.error);
     }
   } catch (error) {
