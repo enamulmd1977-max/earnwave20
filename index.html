@@ -173,8 +173,13 @@ function withdraw(){
 function home(){
  window.scrollTo({top:0,behavior:"smooth"});
 
+
 async function loadCampaigns() {
   const list = document.getElementById("campaignList");
+
+  if (!list) return;
+
+  list.textContent = "Loading tasks...";
 
   try {
     const response = await fetch("/api/campaigns");
@@ -199,10 +204,12 @@ async function loadCampaigns() {
       title.textContent = task.title;
 
       const description = document.createElement("p");
-      description.textContent = task.description || "Complete this task";
+      description.textContent =
+        task.description || "Complete this task";
 
       const reward = document.createElement("p");
-      reward.textContent = "Reward: ৳" + Number(task.reward || 0).toFixed(2);
+      reward.textContent =
+        "Reward: ৳" + Number(task.reward || 0).toFixed(2);
 
       card.append(title, description, reward);
       list.appendChild(card);
@@ -215,6 +222,7 @@ async function loadCampaigns() {
 }
 
 loadCampaigns();
+
 }// Register Telegram user in Supabase
 (async () => {
   try {
