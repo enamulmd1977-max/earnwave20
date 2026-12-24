@@ -64,6 +64,27 @@ nav{
 nav button{background:none;border:0;color:#9cabc2;font-size:11px;cursor:pointer}
 nav span{display:block;font-size:20px;margin-bottom:5px}
 nav button.active{color:#42e6b5}
+body.task-open > header,
+body.task-open > .welcome,
+body.task-open > h2,
+body.task-open > .wallet,
+body.task-open > .stats,
+body.task-open > .section-title,
+body.task-open > .actions,
+body.task-open > #campaignList,
+body.task-open > .referral,
+body.task-open > .notice,
+body.task-open > nav {
+  display: none !important;
+}
+
+body.task-open #taskDetailsPage {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+}
 </style>
 </head>
 <body>
