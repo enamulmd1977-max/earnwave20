@@ -187,7 +187,23 @@ function withdraw(){
 function home(){
  window.scrollTo({top:0,behavior:"smooth"});
 }
+function openTaskPage(task) {
+  document.getElementById("campaignList").style.display = "none";
 
+  document.getElementById("taskDetailsPage").style.display = "block";
+
+  document.getElementById("detailTitle").textContent = task.title;
+  document.getElementById("detailDescription").textContent =
+    task.description || "Complete this task";
+
+  document.getElementById("detailReward").textContent =
+    "Reward: ৳" + Number(task.reward || 0).toFixed(2);
+}
+
+function closeTaskPage() {
+  document.getElementById("taskDetailsPage").style.display = "none";
+  document.getElementById("campaignList").style.display = "block";
+}
 async function loadCampaigns() {
   const list = document.getElementById("campaignList");
 
