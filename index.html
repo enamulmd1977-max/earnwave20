@@ -229,7 +229,7 @@ async function loadCampaigns() {
     result.campaigns.forEach(task => {
       const card = document.createElement("div");
       card.className = "action";
-
+card.onclick = () => openTaskPage(task);
       const title = document.createElement("strong");
       title.textContent = task.title;
 
