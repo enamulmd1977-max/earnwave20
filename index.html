@@ -136,6 +136,18 @@ body.task-open #taskDetailsPage {
   <p>Cash Out</p>
  </div>
 </div>
+<div id="taskListPage" style="display:none; padding:20px; background:#080f20; min-height:100vh; color:white;">
+  <button onclick="closeTaskListPage()" style="padding:10px 18px; border:0; border-radius:10px; margin-bottom:20px;">
+    ← Back to Dashboard
+  </button>
+
+  <h2>🎯 Daily Tasks</h2>
+
+  <div id="campaignList">
+    <p>Loading tasks...</p>
+  </div>
+</div>
+
 <div id="taskDetailsPage" style="display:none; padding:20px; background:#080f20; min-height:100vh; color:white;">
   <button onclick="closeTaskPage()" style="padding:10px 18px; border:0; border-radius:10px; margin-bottom:20px;">
     ← Back
@@ -148,10 +160,6 @@ body.task-open #taskDetailsPage {
   <button id="startTaskBtn" style="margin-top:25px; padding:14px; width:100%; border:0; border-radius:10px;">
     Start Task
   </button>
-</div>
- 
- <div id="campaignList">
-  <p>Loading tasks...</p>
 </div>
 <h3 class="section-title">👥 Invite Friends</h3>
 <div class="referral">
