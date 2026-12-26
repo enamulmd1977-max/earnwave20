@@ -107,6 +107,43 @@ async function loadAdmin() {
 }
 
 loadAdmin();
+async function addCampaign() {
+  const title = document.getElementById("taskTitle").value.trim();
+  const description = document.getElementById("taskDescription").value.trim();
+  const reward = Number(document.getElementById("taskReward").value);
+
+  if (!title || !description || !Number.isFinite(reward) || reward <= 0) {
+    alert("সব তথ্য সঠিকভাবে পূরণ করুন");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admin-campaigns", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        initData: tg?.initData,
+        title,
+        description,
+        reward
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      alert(result.error || "Task save failed");
+      return;
+    }
+
+    alert("Task successfully added!");
+    document.getElementById("taskTitle").value = "";
+    document.getElementById("taskDescription").value = "";
+    document.getElementById("taskReward").value = "";
+  } catch (error) {
+    alert("Server error. Please try again.");
+  }
+}
 </script>
 </body>
 </html>
