@@ -209,6 +209,8 @@ function home(){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function openTaskPage(task) {
+ document.body.classList.add("task-open");
+ 
   document.getElementById("campaignList").style.display = "none";
 
   document.getElementById("taskDetailsPage").style.display = "block";
