@@ -213,7 +213,20 @@ function copyReferral(){
   showMessage(referral);
  }
 }
+function showRewardedAd() {
+  if (typeof show_12551026 !== "function") {
+    alert("Ad is not ready. Please try again.");
+    return;
+  }
 
+  show_12551026()
+    .then(() => {
+      alert("Ad completed successfully!");
+    })
+    .catch(() => {
+      alert("Ad could not be completed. Please try again.");
+    });
+}
 function withdraw(){
  showMessage("Withdrawal system is coming soon. Please wait for activation.");
 }
