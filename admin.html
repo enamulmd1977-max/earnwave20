@@ -1,1 +1,72 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnWave Admin</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:#080f20;color:white;
+ font-family:Arial,sans-serif;
+}
+h1{color:#42e6b5}
+.card{
+ background:#14213a;
+ padding:20px;margin:15px 0;
+ border-radius:15px;
+ border:1px solid #263957;
+}
+.value{font-size:27px;color:#42e6b5;font-weight:bold}
+button{
+ background:#42e6b5;color:#071321;
+ border:0;padding:12px 18px;
+ border-radius:9px;font-weight:bold;
+}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:8px;border:1px solid #33445f;
+ background:#0b172b;color:white;
+}
+</style>
+</head>
+<body>
+
+<h1>🌊 EarnWave Admin</h1>
+<p>Admin Control Panel</p>
+
+<div class="card">
+<h3>👥 Total Members</h3>
+<div class="value">--</div>
+</div>
+
+<div class="card">
+<h3>💰 Total Earnings</h3>
+<div class="value">--</div>
+</div>
+
+<div class="card">
+<h3>🎯 Campaign Management</h3>
+<input id="taskTitle" placeholder="Task Title">
+<input id="taskDescription" placeholder="Task Description">
+<input id="taskReward" type="number" placeholder="Reward Amount">
+<button onclick="alert('Campaign API setup pending')">
+Add Campaign
+</button>
+</div>
+
+<div class="card">
+<h3>📺 Advertisement Management</h3>
+<p>Monetag integration status: Not connected yet</p>
+</div>
+
+<div class="card">
+<h3>💸 Withdrawal Management</h3>
+<p>Withdrawal API setup pending</p>
+</div>
+
+</body>
+</html>
+
