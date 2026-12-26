@@ -213,20 +213,55 @@ function copyReferral(){
   showMessage(referral);
  }
 }
-function showRewardedAd() {
+
+async function showRewardedAd() {
   if (typeof show_12551026 !== "function") {
     alert("Ad is not ready. Please try again.");
     return;
   }
 
-  show_12551026()
-    .then(() => {
-      alert("Ad completed successfully!");
-    })
-    .catch(() => {
-      alert("Ad could not be completed. Please try again.");
+  try {
+    const tg = window.Telegram?.WebApp;
+
+    if (!tg?.initData) {
+      alert("Please open EarnWave from Telegram.");
+      return;
+    }
+
+    const response = await fetch("/api/ad-start", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        initData: tg.initData
+      })
     });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok || !data.ymid) {
+      alert("Could not start ad. Please try again.");
+      return;
+    }
+
+    const result = await show_12551026({
+      ymid: data.ymid,
+      requestVar: "watch_ads"
+    });
+
+    if (result?.reward_event_type === "valued") {
+      alert("Ad verified! Your reward is being processed.");
+    } else {
+      alert("This ad was not eligible for a reward.");
+    }
+
+  } catch (error) {
+    console.error("Rewarded ad error:", error);
+    alert("Ad could not be completed. Please try again.");
+  }
 }
+
 function withdraw(){
  showMessage("Withdrawal system is coming soon. Please wait for activation.");
 }
