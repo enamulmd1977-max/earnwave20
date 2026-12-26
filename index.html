@@ -214,6 +214,7 @@ function copyReferral(){
  }
 }
 
+
 async function showRewardedAd() {
   if (typeof show_12551026 !== "function") {
     alert("Ad is not ready. Please try again.");
@@ -228,14 +229,14 @@ async function showRewardedAd() {
       return;
     }
 
+    const oldBalance = Number(
+      document.getElementById("balance")?.textContent || 0
+    );
+
     const response = await fetch("/api/ad-start", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        initData: tg.initData
-      })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: tg.initData })
     });
 
     const data = await response.json();
@@ -245,16 +246,45 @@ async function showRewardedAd() {
       return;
     }
 
-    const result = await show_12551026({
+    await show_12551026({
       ymid: data.ymid,
       requestVar: "watch_ads"
     });
 
-    if (result?.reward_event_type === "valued") {
-      alert("Ad verified! Your reward is being processed.");
-    } else {
-      alert("This ad was not eligible for a reward.");
+    for (let i = 0; i < 10; i++) {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      const balanceResponse = await fetch("/api/me", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+
+      if (!balanceResponse.ok) continue;
+
+      const result = await balanceResponse.json();
+
+      if (result.ok && result.user) {
+        const balance = Number(result.user.balance || 0);
+
+        document.getElementById("balance").textContent =
+          balance.toFixed(2);
+
+        const earnedElement = document.getElementById("earned");
+
+        if (earnedElement) {
+          earnedElement.textContent =
+            Number(result.user.total_earned || 0).toFixed(2);
+        }
+
+        if (balance > oldBalance) {
+          alert("Congratulations! Your reward has been added.");
+          return;
+        }
+      }
     }
+
+    alert("Reward is still processing. Please check again shortly.");
 
   } catch (error) {
     console.error("Rewarded ad error:", error);
