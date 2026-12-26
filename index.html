@@ -224,6 +224,8 @@ function openTaskPage(task) {
 }
 
 function closeTaskPage() {
+ document.body.classList.remove("task-open");
+ 
   document.getElementById("taskDetailsPage").style.display = "none";
   document.getElementById("campaignList").style.display = "block";
 }
