@@ -216,11 +216,21 @@ function withdraw(){
 function home(){
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function openTaskPage(task) {
- document.body.classList.add("task-open");
- 
-  document.getElementById("campaignList").style.display = "none";
+function openTaskListPage() {
+  document.body.classList.add("task-open");
+  document.getElementById("taskListPage").style.display = "block";
+  document.getElementById("taskDetailsPage").style.display = "none";
+  loadCampaigns();
+}
 
+function closeTaskListPage() {
+  document.body.classList.remove("task-open");
+  document.getElementById("taskListPage").style.display = "none";
+  document.getElementById("taskDetailsPage").style.display = "none";
+}
+
+function openTaskPage(task) {
+  document.getElementById("taskListPage").style.display = "none";
   document.getElementById("taskDetailsPage").style.display = "block";
 
   document.getElementById("detailTitle").textContent = task.title;
@@ -229,6 +239,11 @@ function openTaskPage(task) {
 
   document.getElementById("detailReward").textContent =
     "Reward: ৳" + Number(task.reward || 0).toFixed(2);
+}
+
+function closeTaskPage() {
+  document.getElementById("taskDetailsPage").style.display = "none";
+  document.getElementById("taskListPage").style.display = "block";
 }
 
 function closeTaskPage() {
