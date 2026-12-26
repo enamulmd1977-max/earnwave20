@@ -67,6 +67,52 @@ Add Campaign
 <p>Withdrawal API setup pending</p>
 </div>
 
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+async function loadAdmin() {
+  const initData = tg?.initData;
+
+  if (!initData) {
+    document.body.innerHTML = "<h2>Open from EarnWave Telegram Bot</h2>";
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admin-stats", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ initData })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      document.body.innerHTML = "<h2>⛔ Admin Access Denied</h2>";
+      return;
+    }
+
+    document.querySelectorAll(".value")[0].textContent =
+      result.totalMembers;
+
+    document.querySelectorAll(".value")[1].textContent =
+      "৳" + Number(result.totalBalance).toFixed(2);
+
+  } catch (error) {
+    document.body.innerHTML = "<h2>Admin loading failed</h2>";
+    console.error(error);
+  }
+}
+
+loadAdmin();
+</script>
+</body>
+</html>
+
 </body>
 </html>
 
