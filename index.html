@@ -294,7 +294,26 @@ body.wallet-open #walletPage {
   </div>
 
   <button class="btn" onclick="openWithdrawForm()">Withdraw</button>
+<div id="withdrawForm" style="display:none; margin-top:20px; padding:15px; background:#172554; border-radius:15px;">
 
+  <h3>💸 Withdraw Request</h3>
+
+  <label>Amount</label>
+  <input type="number" id="withdrawAmount" placeholder="Enter amount">
+
+  <label>Payment Method</label>
+  <select id="withdrawMethod">
+    <option value="bkash">bKash Personal</option>
+    <option value="nagad">Nagad Personal</option>
+    <option value="binance">Binance</option>
+  </select>
+
+  <label>Account Number / Binance ID</label>
+  <input type="text" id="withdrawAccount" placeholder="Enter account details">
+
+  <button class="btn" onclick="submitWithdrawal()">Submit Request</button>
+
+</div>
   <h3 class="section-title">Withdrawal History</h3>
   <div id="withdrawalHistory">
     <p>No withdrawal history yet.</p>
