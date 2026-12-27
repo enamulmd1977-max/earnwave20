@@ -638,7 +638,53 @@ loadCampaigns();
     console.error("Admin button error:", error);
   }
 })();
+async function submitWithdrawal() {
+  const amount = document.getElementById("withdrawAmount").value;
+  const method = document.getElementById("withdrawMethod").value;
+  const accountDetails = document.getElementById("withdrawAccount").value.trim();
 
+  const initData = window.Telegram?.WebApp?.initData;
+
+  if (!amount || !accountDetails) {
+    showMessage("Amount and account details required.");
+    return;
+  }
+
+  if (!initData) {
+    showMessage("Please open through Telegram.");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/withdraw", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        initData,
+        amount,
+        method,
+        accountDetails
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      showMessage(data.error || "Withdrawal failed.");
+      return;
+    }
+
+    showMessage("Withdrawal request submitted successfully!");
+
+    document.getElementById("withdrawAmount").value = "";
+    document.getElementById("withdrawAccount").value = "";
+
+  } catch (error) {
+    showMessage("Connection error. Try again.");
+  }
+}
 </script>
 </body>
 </html>
