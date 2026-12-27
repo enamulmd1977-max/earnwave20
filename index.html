@@ -140,7 +140,27 @@ body.task-open #taskDetailsPage {
   overflow-y: auto;
   width: 100%;
 }
-</style>
+body.wallet-open > header,
+body.wallet-open > .welcome,
+body.wallet-open > h2,
+body.wallet-open > .wallet,
+body.wallet-open > .stats,
+body.wallet-open > .section-title,
+body.wallet-open > .actions,
+body.wallet-open > .referral,
+body.wallet-open > .notice,
+body.wallet-open > nav {
+  display: none !important;
+}
+
+body.wallet-open #walletPage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+  width: 100%;
+}
+ </style>
 </head>
 <body>
 
