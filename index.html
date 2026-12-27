@@ -489,9 +489,8 @@ function closeWalletPage() {
 }
 
 function openWithdrawForm() {
-  showMessage("Withdrawal form will be activated next.");
+  document.getElementById("withdrawForm").style.display = "block";
 }
-
 function home(){
  window.scrollTo({top:0,behavior:"smooth"});
 }
