@@ -209,7 +209,32 @@ body.task-open #taskDetailsPage {
   <p>Cash Out</p>
  </div>
 </div>
-<div id="taskListPage" style="display:none; padding:20px; background:#080f20; min-height:100vh; color:white;">
+<div id="walletPage" style="display:none; padding:20px; background:#080f20; min-height:100vh; color:white;">
+
+  <button onclick="closeWalletPage()" style="padding:10px 18px; border:0; border-radius:10px; margin-bottom:20px;">
+    ← Back to Dashboard
+  </button>
+
+  <h2>💎 My Wallet</h2>
+
+  <div class="wallet">
+    <small>Available Balance</small>
+    <div class="amount">৳ <span id="walletBalance">0.00</span></div>
+    <div class="wallet-bottom">
+      <span>💰 Total Earnings</span>
+      <span>৳ <span id="walletEarned">0.00</span></span>
+    </div>
+  </div>
+
+  <button class="btn" onclick="openWithdrawForm()">Withdraw</button>
+
+  <h3 class="section-title">Withdrawal History</h3>
+  <div id="withdrawalHistory">
+    <p>No withdrawal history yet.</p>
+  </div>
+
+</div>
+ <div id="taskListPage" style="display:none; padding:20px; background:#080f20; min-height:100vh; color:white;">
   <button onclick="closeTaskListPage()" style="padding:10px 18px; border:0; border-radius:10px; margin-bottom:20px;">
     ← Back to Dashboard
   </button>
