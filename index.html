@@ -385,8 +385,25 @@ async function showRewardedAd() {
   }
 }
 
-function withdraw(){
- showMessage("Withdrawal system is coming soon. Please wait for activation.");
+function openWalletPage() {
+  document.body.classList.add("wallet-open");
+
+  document.getElementById("walletPage").style.display = "block";
+
+  document.getElementById("walletBalance").textContent =
+    document.getElementById("balance").textContent;
+
+  document.getElementById("walletEarned").textContent =
+    document.getElementById("earned").textContent;
+}
+
+function closeWalletPage() {
+  document.body.classList.remove("wallet-open");
+  document.getElementById("walletPage").style.display = "none";
+}
+
+function openWithdrawForm() {
+  showMessage("Withdrawal form will be activated next.");
 }
 
 function home(){
