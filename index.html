@@ -442,7 +442,7 @@ async function showRewardedAd() {
       requestVar: "watch_ads"
     });
 
-    for (let i = 0; i < 10; i++) {
+   for (let i = 0; i < 5; i++) {
       await new Promise(resolve => setTimeout(resolve, 2000));
 
       const balanceResponse = await fetch("/api/me", {
