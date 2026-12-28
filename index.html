@@ -484,14 +484,12 @@ async function showRewardedAd() {
 
 function openWalletPage() {
   document.body.classList.add("wallet-open");
+  refreshWallet();
+  loadWithdrawalHistory();
+}
 
-  document.getElementById("walletPage").style.display = "block";
-
-  document.getElementById("walletBalance").textContent =
-    document.getElementById("balance").textContent;
 async function refreshWallet() {
   const initData = window.Telegram?.WebApp?.initData;
-
   if (!initData) return;
 
   try {
@@ -505,21 +503,22 @@ async function refreshWallet() {
 
     if (!response.ok || !data.ok || !data.user) return;
 
-    document.getElementById("walletBalance").textContent =
+    document.getElementById("balance").textContent =
       Number(data.user.balance).toFixed(2);
 
-    document.getElementById("walletEarned").textContent =
+    document.getElementById("earned").textContent =
       Number(data.user.total_earned).toFixed(2);
 
   } catch (error) {
     console.error("Wallet refresh failed:", error);
   }
 }
- async function loadWithdrawalHistory() {
+
+async function loadWithdrawalHistory() {
   const box = document.getElementById("withdrawalHistory");
   const initData = window.Telegram?.WebApp?.initData;
 
-  if (!initData) return;
+  if (!box || !initData) return;
 
   box.innerHTML = "<p>Loading history...</p>";
 
