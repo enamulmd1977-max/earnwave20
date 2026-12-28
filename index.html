@@ -356,10 +356,21 @@ body.wallet-open #walletPage {
 <p class="notice">EarnWave • Your rewards journey starts here 🌊</p>
 
 <nav>
- <button class="active" onclick="home()"><span>🏠</span>Home</button>
- <button onclick="showMessage('Tasks coming soon')"><span>🎯</span>Tasks</button>
- <button onclick="showMessage('Referral dashboard coming soon')"><span>👥</span>Refer</button>
- <button onclick="withdraw()"><span>💳</span>Wallet</button>
+  <button class="active" onclick="home()">
+    <span>🏠</span>Home
+  </button>
+
+  <button onclick="showTasks()">
+    <span>🎯</span>Tasks
+  </button>
+
+  <button onclick="showRefer()">
+    <span>👥</span>Refer
+  </button>
+
+  <button onclick="openWallet()">
+    <span>💳</span>Wallet
+  </button>
 </nav>
 
 <script>
