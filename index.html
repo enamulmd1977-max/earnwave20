@@ -491,31 +491,28 @@ function openWalletPage() {
 }
 
 async function refreshWallet() {
-  const initData = window.Telegram?.WebApp?.initData;
-  if (!initData) return;
-
   try {
-    const response = await fetch("/api/me", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({initData})
+    const res = await fetch("/api/me", {
+      headers: {
+        "Authorization": "Bearer " + tg.initData
+      }
     });
 
-    const data = await response.json();
+    const data = await res.json();
 
-    if (!response.ok || !data.ok || !data.user) return;
+    if (data.ok && data.user) {
+      const balance = Number(data.user.balance || 0).toFixed(2);
+      const earned = Number(data.user.total_earned || 0).toFixed(2);
 
-    document.getElementById("balance").textContent =
-      Number(data.user.balance).toFixed(2);
-
-    document.getElementById("earned").textContent =
-      Number(data.user.total_earned).toFixed(2);
-
+      document.getElementById("balance").textContent = balance;
+      document.getElementById("earned").textContent = earned;
+      document.getElementById("walletBalance").textContent = balance;
+      document.getElementById("walletEarned").textContent = earned;
+    }
   } catch (error) {
-    console.error("Wallet refresh failed:", error);
+    console.error("Wallet refresh error:", error);
   }
 }
-
 async function loadWithdrawalHistory() {
   const box = document.getElementById("withdrawalHistory");
   const initData = window.Telegram?.WebApp?.initData;
