@@ -119,6 +119,45 @@ async function loadAdmin() {
 }
 
 loadAdmin();
+ async function loadWithdrawals() {
+  const box = document.getElementById("withdrawalRequests");
+  box.innerHTML = "<p>Loading requests...</p>";
+
+  try {
+    const response = await fetch("/api/admin-withdrawals", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({initData: tg?.initData})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+      box.innerHTML = "<p>Failed to load requests: " +
+        (data.error || "Unknown error") + "</p>";
+      return;
+    }
+
+    if (!data.withdrawals.length) {
+      box.innerHTML = "<p>No withdrawal requests yet.</p>";
+      return;
+    }
+
+    box.innerHTML = data.withdrawals.map(w => `
+      <div style="background:#0b172b;padding:12px;margin:10px 0;border-radius:10px;">
+        <b>Request #${w.id}</b>
+        <p>User ID: ${w.user_id}</p>
+        <p>Amount: ৳${w.amount}</p>
+        <p>Method: ${w.method}</p>
+        <p>Account: ${w.account_details}</p>
+        <p>Status: ${w.status}</p>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    box.innerHTML = "<p>Connection error loading requests.</p>";
+  }
+}
 async function addCampaign() {
   const title = document.getElementById("taskTitle").value.trim();
   const description = document.getElementById("taskDescription").value.trim();
