@@ -504,6 +504,7 @@ async function refreshWallet() {
     console.error("Wallet refresh failed:", error);
   }
 }
+ refreshWallet();
   document.getElementById("walletEarned").textContent =
     document.getElementById("earned").textContent;
 }
