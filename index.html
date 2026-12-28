@@ -485,6 +485,7 @@ async function showRewardedAd() {
 
 function openWalletPage() {
   document.body.classList.add("wallet-open");
+  document.getElementById("walletPage").style.display = "block";
   refreshWallet();
   loadWithdrawalHistory();
 }
