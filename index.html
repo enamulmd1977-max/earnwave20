@@ -555,11 +555,6 @@ async function loadWithdrawalHistory() {
     box.innerHTML = "<p>Connection error.</p>";
   }
 }
- refreshWallet();
- loadWithdrawalHistory();
-  document.getElementById("walletEarned").textContent =
-    document.getElementById("earned").textContent;
-}
 
 function closeWalletPage() {
   document.body.classList.remove("wallet-open");
