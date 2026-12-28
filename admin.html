@@ -119,6 +119,7 @@ async function loadAdmin() {
 }
 
 loadAdmin();
+ loadWithdrawals();
  async function loadWithdrawals() {
   const box = document.getElementById("withdrawalRequests");
   box.innerHTML = "<p>Loading requests...</p>";
