@@ -677,37 +677,39 @@ loadCampaigns();
   }
 })();
 
-(async () => {
-  try {
-    const response = await fetch("/api/admin-stats", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        initData: tg.initData
-      })
-    });
+if (tg.initDataUnsafe?.user?.id === 8920712918) {
+  (async () => {
+    try {
+      const response = await fetch("/api/admin-stats", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          initData: tg.initData
+        })
+      });
 
-    const result = await response.json();
+      const result = await response.json();
 
-    if (response.ok && result.ok) {
-      const adminButton = document.createElement("button");
+      if (response.ok && result.ok) {
+        const adminButton = document.createElement("button");
 
-      adminButton.textContent = "👑 Admin Panel";
-      adminButton.style.cssText =
-        "display:block;width:100%;padding:15px;margin:15px 0;background:#42e6b5;color:#071321;border:0;border-radius:12px;font-weight:bold;";
+        adminButton.textContent = "👑 Admin Panel";
+        adminButton.style.cssText =
+          "display:block;width:100%;padding:15px;margin:15px 0;background:#42e6b5;color:#071321;border:0;border-radius:12px;font-weight:bold;";
 
-      adminButton.onclick = () => {
-        window.location.href = "/admin.html";
-      };
+        adminButton.onclick = () => {
+          window.location.href = "/admin.html";
+        };
 
-      document.querySelector(".actions").appendChild(adminButton);
+        document.querySelector(".actions").appendChild(adminButton);
+      }
+    } catch (error) {
+      console.error("Admin button error:", error);
     }
-  } catch (error) {
-    console.error("Admin button error:", error);
-  }
-})();
+  })();
+}
 async function submitWithdrawal() {
   const amount = document.getElementById("withdrawAmount").value;
   const method = document.getElementById("withdrawMethod").value;
