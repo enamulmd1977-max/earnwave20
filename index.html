@@ -478,7 +478,32 @@ function openWalletPage() {
 
   document.getElementById("walletBalance").textContent =
     document.getElementById("balance").textContent;
+async function refreshWallet() {
+  const initData = window.Telegram?.WebApp?.initData;
 
+  if (!initData) return;
+
+  try {
+    const response = await fetch("/api/me", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({initData})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok || !data.user) return;
+
+    document.getElementById("walletBalance").textContent =
+      Number(data.user.balance).toFixed(2);
+
+    document.getElementById("walletEarned").textContent =
+      Number(data.user.total_earned).toFixed(2);
+
+  } catch (error) {
+    console.error("Wallet refresh failed:", error);
+  }
+}
   document.getElementById("walletEarned").textContent =
     document.getElementById("earned").textContent;
 }
