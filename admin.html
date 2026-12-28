@@ -144,16 +144,20 @@ loadAdmin();
       return;
     }
 
-    box.innerHTML = data.withdrawals.map(w => `
-      <div style="background:#0b172b;padding:12px;margin:10px 0;border-radius:10px;">
-        <b>Request #${w.id}</b>
-        <p>User ID: ${w.user_id}</p>
-        <p>Amount: ৳${w.amount}</p>
-        <p>Method: ${w.method}</p>
-        <p>Account: ${w.account_details}</p>
-        <p>Status: ${w.status}</p>
-      </div>
-    `).join("");
+   box.innerHTML = data.withdrawals.map(w => `
+  <div style="background:#0b172b;padding:12px;margin:10px 0;border-radius:10px;">
+    <b>Request #${w.id}</b>
+    <p>User ID: ${w.user_id}</p>
+    <p>Amount: ৳${w.amount}</p>
+    <p>Method: ${w.method}</p>
+    <p>Account: ${w.account_details}</p>
+    <p>Status: ${w.status}</p>
+    ${w.status === "pending" ? `
+      <button onclick="processWithdrawal(${w.id}, 'approve')">Approve</button>
+      <button onclick="processWithdrawal(${w.id}, 'reject')">Reject</button>
+    ` : ""}
+  </div>
+`).join("");
 
   } catch (error) {
     box.innerHTML = "<p>Connection error loading requests.</p>";
