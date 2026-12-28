@@ -119,7 +119,38 @@ async function loadAdmin() {
 }
 
 loadAdmin();
- loadWithdrawals();
+ loadWithdrawals();async function processWithdrawal(id, action) {
+  const confirmText = action === "approve"
+    ? "পেমেন্ট সম্পন্ন হয়েছে নিশ্চিত?"
+    : "এই Withdrawal Reject করতে চাও?";
+
+  if (!confirm(confirmText)) return;
+
+  try {
+    const response = await fetch("/api/withdraw-action", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        initData: tg?.initData,
+        withdrawalId: id,
+        action: action
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+      alert(data.error || "Action failed");
+      return;
+    }
+
+    alert("Withdrawal " + action + " সফল হয়েছে!");
+    await loadWithdrawals();
+
+  } catch (error) {
+    alert("Connection error");
+  }
+}
  async function loadWithdrawals() {
   const box = document.getElementById("withdrawalRequests");
   box.innerHTML = "<p>Loading requests...</p>";
