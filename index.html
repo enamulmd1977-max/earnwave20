@@ -190,7 +190,6 @@ body.task-open #taskDetailsPage {
 body.wallet-open > header,
 body.wallet-open > .welcome,
 body.wallet-open > h2,
-body.wallet-open >
 body.wallet-open > .stats,
 body.wallet-open > .section-title,
 body.wallet-open > .actions,
@@ -200,7 +199,8 @@ body.wallet-open > nav {
   display: none !important;
 }
 
-body.wallet-open #walletPage {
+body.wallet-open > .wallet {
+  display: block !important;
   position: fixed;
   inset: 0;
   z-index: 9999;
