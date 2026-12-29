@@ -91,10 +91,14 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Enter a valid 11-digit mobile number" });
     }
 
-    if (paymentMethod === "binance" && !/^\d{6,20}$/.test(account)) {
-      return res.status(400).json({ error: "Enter a valid Binance Pay ID" });
-    }
-
+    if (
+  paymentMethod === "binance" &&
+  !/^0x[a-fA-F0-9]{40}$/.test(account)
+) {
+  return res.status(400).json({
+    error: "Enter a valid USDT BEP20 wallet address"
+  });
+}
     // Create withdrawal using the database transaction
     const rpcResponse = await fetch(
       `${supabaseUrl}/rest/v1/rpc/create_withdrawal`,
