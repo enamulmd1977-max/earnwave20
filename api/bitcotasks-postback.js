@@ -15,12 +15,23 @@ export default async function handler(req, res) {
       return res.status(500).send("ERROR");
     }
 
-    let p = req.body || {};
+    let body = req.body;
 
-    // Form data string হলে সেটিও parse করবে
-    if (typeof p === "string") {
-      p = Object.fromEntries(new URLSearchParams(p));
+    // Parse form data when received as text or Buffer
+    if (Buffer.isBuffer(body)) {
+      body = body.toString("utf8");
     }
+
+    if (typeof body === "string") {
+      body = Object.fromEntries(new URLSearchParams(body));
+    }
+
+    if (!body || typeof body !== "object") {
+      body = {};
+    }
+
+    // Support both POST body and query parameters
+    const p = { ...req.query, ...body };
 
     const subId = String(p.subId || "");
     const transId = String(p.transId || "");
@@ -30,13 +41,22 @@ export default async function handler(req, res) {
     const debug = String(p.debug || "0");
 
     if (
-      !/^\d+$/.test(subId) ||
+      !/^[a-zA-Z0-9_@.-]{1,128}$/.test(subId) ||
       !/^[a-zA-Z0-9_-]{1,64}$/.test(transId) ||
       !/^\d+(?:\.\d+)?$/.test(reward) ||
       reward.length > 30 ||
       !["1", "2"].includes(status) ||
       !/^[a-fA-F0-9]{32}$/.test(signature)
     ) {
+      console.error("BitcoTasks invalid fields:", {
+        hasSubId: !!subId,
+        hasTransId: !!transId,
+        hasReward: !!reward,
+        hasSignature: !!signature,
+        status,
+        debug
+      });
+
       return res.status(400).send("ERROR");
     }
 
@@ -44,7 +64,6 @@ export default async function handler(req, res) {
       return res.status(400).send("ERROR");
     }
 
-    // BitcoTasks official MD5 signature
     const expected = crypto
       .createHash("md5")
       .update(subId + transId + reward + secret)
@@ -54,10 +73,11 @@ export default async function handler(req, res) {
     const b = Buffer.from(signature.toLowerCase());
 
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      console.error("BitcoTasks signature mismatch");
       return res.status(403).send("ERROR");
     }
 
-    // Dashboard test postback: verify, but do not credit real balance
+    // Never credit dashboard test postbacks
     if (debug === "1") {
       return res.status(200).type("text/plain").send("ok");
     }
@@ -82,7 +102,7 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       console.error(
-        "BitcoTasks reward processing failed:",
+        "BitcoTasks database error:",
         await response.text()
       );
       return res.status(500).send("ERROR");
