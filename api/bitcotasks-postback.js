@@ -44,7 +44,14 @@ if (!body || typeof body !== "object" || Buffer.isBuffer(body)) {
 if (!body || typeof body !== "object") body = {};
 
 const p = { ...req.query, ...body };
-
+console.error("BitcoTasks request diagnostic:", {
+  contentType: req.headers["content-type"] || "missing",
+  contentLength: req.headers["content-length"] || "missing",
+  bodyType: typeof body,
+  bodyKeys: Object.keys(body || {}),
+  queryKeys: Object.keys(req.query || {}),
+  bodyIsEmpty: !body || Object.keys(body).length === 0
+});
     const subId = String(p.subId || "");
     const transId = String(p.transId || "");
     const reward = String(p.reward || "");
