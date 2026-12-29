@@ -5,5 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "echo Build complete"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0"
   }
 }
