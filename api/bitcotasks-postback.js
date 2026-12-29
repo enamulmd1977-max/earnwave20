@@ -15,23 +15,35 @@ export default async function handler(req, res) {
       return res.status(500).send("ERROR");
     }
 
-    let body = req.body;
+let body = req.body;
 
-    // Parse form data when received as text or Buffer
-    if (Buffer.isBuffer(body)) {
-      body = body.toString("utf8");
-    }
+if (Buffer.isBuffer(body)) {
+  body = body.toString("utf8");
+}
 
-    if (typeof body === "string") {
-      body = Object.fromEntries(new URLSearchParams(body));
-    }
+if (!body || typeof body !== "object" || Buffer.isBuffer(body)) {
+  let raw = "";
 
-    if (!body || typeof body !== "object") {
+  for await (const chunk of req) {
+    raw += chunk.toString("utf8");
+  }
+
+  const contentType = String(req.headers["content-type"] || "");
+
+  if (contentType.includes("application/json")) {
+    try {
+      body = JSON.parse(raw);
+    } catch {
       body = {};
     }
+  } else {
+    body = Object.fromEntries(new URLSearchParams(raw));
+  }
+}
 
-    // Support both POST body and query parameters
-    const p = { ...req.query, ...body };
+if (!body || typeof body !== "object") body = {};
+
+const p = { ...req.query, ...body };
 
     const subId = String(p.subId || "");
     const transId = String(p.transId || "");
