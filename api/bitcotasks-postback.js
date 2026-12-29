@@ -92,7 +92,7 @@ export default async function handler(req, res) {
 
     // Test postback: never credit test rewards
     if (debug === "1") {
-      return res.status(200).type("text/plain").send("ok");
+     return res.status(200).type("text/plain").send("ok");
     }
 
     const response = await fetch(
@@ -121,8 +121,7 @@ export default async function handler(req, res) {
       return res.status(500).send("ERROR");
     }
 
-    return res.status(200).type("text/plain").send("ok");
-
+return res.status(200).type("text/plain").send("ok");
   } catch (error) {
     console.error("BitcoTasks postback error:", error);
     return res.status(500).send("ERROR");
