@@ -175,7 +175,11 @@ body.task-open > .section-title,
 body.task-open > .actions,
 body.task-open > .referral,
 body.task-open > .notice,
-body.task-open > nav {
+body.task-open > nav,
+body.withdraw-open > header, body.withdraw-open > .welcome, body.withdraw-open > h2,
+body.withdraw-open > .wallet, body.withdraw-open > .stats, body.withdraw-open > .section-title,
+body.withdraw-open > .actions, body.withdraw-open > .referral, body.withdraw-open > .notice,
+body.withdraw-open > nav, body.withdraw-open #walletPage {
   display: none !important;
 }
 
@@ -207,6 +211,17 @@ body.wallet-open #walletPage {
   overflow-y: auto;
   width: 100%;
 }
+
+body.withdraw-open #withdrawPage { display:block !important; position:fixed; inset:0; z-index:10000; overflow-y:auto; width:100%; background:#080f20; }
+#withdrawPage { display:none; padding:20px 16px 40px; color:#fff; }
+.withdraw-methods { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 20px; }
+.withdraw-method { border:1px solid #344765; border-radius:16px; padding:14px 6px; background:linear-gradient(145deg,#17243c,#0d1729); color:#fff; text-align:center; cursor:pointer; min-height:105px; }
+.withdraw-method.selected { border:2px solid #35e6e0; box-shadow:0 0 18px #16d9e866,inset 0 0 18px #16d9e822; background:linear-gradient(145deg,#123b50,#25215a); }
+.withdraw-method .method-icon { display:block; font-size:30px; margin-bottom:8px; }
+.withdraw-method strong { font-size:12px; }
+.withdraw-field { width:100%; padding:15px; margin:8px 0 15px; border-radius:13px; border:1px solid #344765; background:#101e33; color:white; font-size:16px; outline:none; }
+.withdraw-hint { color:#a9bad1; font-size:12px; line-height:1.5; margin-top:-7px; margin-bottom:14px; }
+.withdraw-info { padding:13px; border-radius:14px; background:#10263a; border:1px solid #24516a; color:#cdefff; font-size:13px; margin:14px 0; }
  </style>
 </head>
 <body>
@@ -271,7 +286,7 @@ body.wallet-open #walletPage {
   <div class="emoji">🎁</div><strong>Daily Bonus</strong>
   <p>Bonus Rewards</p>
  </div>
-<div class="action" onclick="openWalletPage()">
+<div class="action" onclick="openWithdrawPage()">
   <div class="emoji">💸</div><strong>Withdraw</strong>
   <p>Cash Out</p>
  </div>
@@ -293,33 +308,37 @@ body.wallet-open #walletPage {
     </div>
   </div>
 
-  <button class="btn" onclick="openWithdrawForm()">Withdraw</button>
-<div id="withdrawForm" style="display:none; margin-top:20px; padding:15px; background:#172554; border-radius:15px;">
-
-  <h3>💸 Withdraw Request</h3>
-
-  <label>Amount</label>
-  <input type="number" id="withdrawAmount" placeholder="Enter amount">
-
-  <label>Payment Method</label>
-  <select id="withdrawMethod">
-    <option value="bkash">bKash Personal</option>
-    <option value="nagad">Nagad Personal</option>
-    <option value="binance">Binance</option>
-  </select>
-
-  <label>Account Number / Binance ID</label>
-  <input type="text" id="withdrawAccount" placeholder="Enter account details">
-
-  <button class="btn" onclick="submitWithdrawal()">Submit Request</button>
+  <button class="btn" onclick="openWithdrawPage()">💸 Go to Withdraw</button>
+  <h3 class="section-title">Wallet overview</h3>
+  <p style="color:#9aabc3;font-size:13px;">Your balance and earnings are shown above.</p>
 
 </div>
-  <h3 class="section-title">Withdrawal History</h3>
-  <div id="withdrawalHistory">
-    <p>No withdrawal history yet.</p>
+
+<div id="withdrawPage">
+  <button onclick="closeWithdrawPage()" style="padding:10px 16px;border:1px solid #344765;border-radius:12px;background:#142139;color:white;margin-bottom:20px;">← Back</button>
+  <h2 style="margin-bottom:8px;">💸 Withdraw Money</h2>
+  <div class="wallet" style="background:linear-gradient(135deg,#102b48,#25346c,#124b62);">
+    <div class="wallet-top"><span>Available Balance</span><span>💎</span></div>
+    <div class="amount">৳ <span id="withdrawPageBalance">0.00</span></div>
   </div>
-
+  <h3 style="font-size:17px;margin:22px 0 10px;">Select Payment Method</h3>
+  <div class="withdraw-methods">
+    <button type="button" class="withdraw-method selected" data-method="bkash" onclick="selectWithdrawMethod('bkash')"><span class="method-icon">💗</span><strong>bKash</strong></button>
+    <button type="button" class="withdraw-method" data-method="nagad" onclick="selectWithdrawMethod('nagad')"><span class="method-icon">🟠</span><strong>Nagad</strong></button>
+    <button type="button" class="withdraw-method" data-method="binance" onclick="selectWithdrawMethod('binance')"><span class="method-icon">🟡</span><strong>Binance<br>USDT</strong></button>
+  </div>
+  <input type="hidden" id="withdrawMethod" value="bkash">
+  <label for="withdrawAmount">Enter Amount (৳)</label>
+  <input class="withdraw-field" type="number" id="withdrawAmount" min="50" max="500" step="1" placeholder="Minimum ৳50">
+  <label id="withdrawAccountLabel" for="withdrawAccount">bKash Number</label>
+  <input class="withdraw-field" type="text" id="withdrawAccount" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="off">
+  <p class="withdraw-hint" id="withdrawAccountHint">১১ সংখ্যার bKash নম্বর দিন (01 দিয়ে শুরু)।</p>
+  <div class="withdraw-info">ⓘ Minimum withdrawal: ৳50 · Maximum: ৳500</div>
+  <button class="btn" onclick="submitWithdrawal()">➤ Request Withdrawal</button>
+  <h3 class="section-title">Withdrawal History</h3>
+  <div id="withdrawalHistory"><p>No withdrawal history yet.</p></div>
 </div>
+
  <div id="taskListPage" style="display:none; padding:20px; background:#080f20; min-height:100vh; color:white;">
   <button onclick="closeTaskListPage()" style="padding:10px 18px; border:0; border-radius:10px; margin-bottom:20px;">
     ← Back to Dashboard
@@ -507,6 +526,8 @@ async function refreshWallet() {
       document.getElementById("balance").textContent = balance;
       document.getElementById("earned").textContent = earned;
       document.getElementById("walletBalance").textContent = balance;
+      const withdrawBalance = document.getElementById("withdrawPageBalance");
+      if (withdrawBalance) withdrawBalance.textContent = balance;
       document.getElementById("walletEarned").textContent = earned;
     }
   } catch (error) {
@@ -558,8 +579,34 @@ function closeWalletPage() {
   document.body.classList.remove("wallet-open");
 }
 
-function openWithdrawForm() {
-  document.getElementById("withdrawForm").style.display = "block";
+function openWithdrawForm() { openWithdrawPage(); }
+function openWithdrawPage() {
+  document.body.classList.add("withdraw-open");
+  document.getElementById("withdrawPage").style.display = "block";
+  refreshWallet();
+  loadWithdrawalHistory();
+}
+function closeWithdrawPage() {
+  document.body.classList.remove("withdraw-open");
+  document.getElementById("withdrawPage").style.display = "none";
+}
+function selectWithdrawMethod(method) {
+  document.getElementById("withdrawMethod").value = method;
+  document.querySelectorAll(".withdraw-method").forEach(btn => btn.classList.toggle("selected", btn.dataset.method === method));
+  const label = document.getElementById("withdrawAccountLabel");
+  const input = document.getElementById("withdrawAccount");
+  const hint = document.getElementById("withdrawAccountHint");
+  if (method === "bkash") {
+    label.textContent = "bKash Number"; input.placeholder = "01XXXXXXXXX"; input.inputMode = "numeric"; input.maxLength = 11;
+    hint.textContent = "১১ সংখ্যার bKash নম্বর দিন (01 দিয়ে শুরু)।";
+  } else if (method === "nagad") {
+    label.textContent = "Nagad Number"; input.placeholder = "01XXXXXXXXX"; input.inputMode = "numeric"; input.maxLength = 11;
+    hint.textContent = "১১ সংখ্যার Nagad নম্বর দিন (01 দিয়ে শুরু)।";
+  } else {
+    label.textContent = "USDT BEP20 Wallet Address"; input.placeholder = "0x..."; input.inputMode = "text"; input.maxLength = 42;
+    hint.textContent = "আপনার Binance USDT BEP20 (BSC) deposit address দিন। নেটওয়ার্ক অবশ্যই BEP20 হতে হবে।";
+  }
+  input.value = "";
 }
 function home(){
  window.scrollTo({top:0,behavior:"smooth"});
@@ -716,7 +763,19 @@ async function submitWithdrawal() {
 
   const initData = window.Telegram?.WebApp?.initData;
 
-  if (!amount || !accountDetails) {
+  if (method === "bkash" || method === "nagad") {
+    if (!/^01[3-9]\d{8}$/.test(accountDetails)) {
+      showMessage("bKash/Nagad number must be a valid 11-digit BD mobile number.");
+      return;
+    }
+  } else if (method === "binance") {
+    if (!/^0x[a-fA-F0-9]{40}$/.test(accountDetails)) {
+      showMessage("Please enter a valid 42-character USDT BEP20 address starting with 0x.");
+      return;
+    }
+  }
+
+  if (!amount || Number(amount) < 50 || Number(amount) > 500 || !accountDetails) {
     showMessage("Amount and account details required.");
     return;
   }
@@ -751,6 +810,8 @@ async function submitWithdrawal() {
 
     document.getElementById("withdrawAmount").value = "";
     document.getElementById("withdrawAccount").value = "";
+    refreshWallet();
+    loadWithdrawalHistory();
 
   } catch (error) {
     showMessage("Connection error. Try again.");
