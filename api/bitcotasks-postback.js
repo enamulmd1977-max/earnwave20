@@ -1,4 +1,12 @@
+
 import crypto from "node:crypto";
+import Busboy from "busboy";
+
+export const config = {
+  api: {
+    bodyParser: false
+  }
+};
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -15,49 +23,33 @@ export default async function handler(req, res) {
       return res.status(500).send("ERROR");
     }
 
-let body = req.body;
+    const fields = await new Promise((resolve, reject) => {
+      const result = {};
+      let parser;
 
-if (Buffer.isBuffer(body)) {
-  body = body.toString("utf8");
-}
+      try {
+        parser = Busboy({ headers: req.headers });
+      } catch (error) {
+        reject(error);
+        return;
+      }
 
-if (!body || typeof body !== "object" || Buffer.isBuffer(body)) {
-  let raw = "";
+      parser.on("field", (name, value) => {
+        result[name] = value;
+      });
 
-  for await (const chunk of req) {
-    raw += chunk.toString("utf8");
-  }
+      parser.on("error", reject);
+      parser.on("finish", () => resolve(result));
 
-  const contentType = String(req.headers["content-type"] || "");
+      req.pipe(parser);
+    });
 
-  if (contentType.includes("application/json")) {
-    try {
-      body = JSON.parse(raw);
-    } catch {
-      body = {};
-    }
-  } else {
-    body = Object.fromEntries(new URLSearchParams(raw));
-  }
-}
-
-if (!body || typeof body !== "object") body = {};
-
-const p = { ...req.query, ...body };
-console.error("BitcoTasks request diagnostic:", {
-  contentType: req.headers["content-type"] || "missing",
-  contentLength: req.headers["content-length"] || "missing",
-  bodyType: typeof body,
-  bodyKeys: Object.keys(body || {}),
-  queryKeys: Object.keys(req.query || {}),
-  bodyIsEmpty: !body || Object.keys(body).length === 0
-});
-    const subId = String(p.subId || "");
-    const transId = String(p.transId || "");
-    const reward = String(p.reward || "");
-    const signature = String(p.signature || "");
-    const status = String(p.status || "1");
-    const debug = String(p.debug || "0");
+    const subId = String(fields.subId || "");
+    const transId = String(fields.transId || "");
+    const reward = String(fields.reward || "");
+    const signature = String(fields.signature || "");
+    const status = String(fields.status || "1");
+    const debug = String(fields.debug || "0");
 
     if (
       !/^[a-zA-Z0-9_@.-]{1,128}$/.test(subId) ||
@@ -75,7 +67,6 @@ console.error("BitcoTasks request diagnostic:", {
         status,
         debug
       });
-
       return res.status(400).send("ERROR");
     }
 
@@ -91,12 +82,15 @@ console.error("BitcoTasks request diagnostic:", {
     const a = Buffer.from(expected.toLowerCase());
     const b = Buffer.from(signature.toLowerCase());
 
-    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    if (
+      a.length !== b.length ||
+      !crypto.timingSafeEqual(a, b)
+    ) {
       console.error("BitcoTasks signature mismatch");
       return res.status(403).send("ERROR");
     }
 
-    // Never credit dashboard test postbacks
+    // Test postback: never credit test rewards
     if (debug === "1") {
       return res.status(200).type("text/plain").send("ok");
     }
