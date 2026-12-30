@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/withdraw-action",
+      "destination": "/api/withdraw?action=action"
+    },
+    {
+      "source": "/api/withdraw-history",
+      "destination": "/api/withdraw?action=history"
+    }
+  ]
+}
