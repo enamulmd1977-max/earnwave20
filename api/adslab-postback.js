@@ -93,7 +93,12 @@ export default async function handler(req, res) {
       return res.status(500).send("Reward processing failed");
     }
 
-    return res.status(200).send("ok");
+   console.log("AdsLab RPC result:", result);
+
+return res.status(200).json({
+  success: true,
+  supabase_response: result
+});
 
   } catch (error) {
     console.error("AdsLab postback error:", error);
