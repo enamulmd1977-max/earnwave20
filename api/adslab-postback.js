@@ -31,7 +31,7 @@ export default async function handler(req, res) {
     if (
       !uid || !pid || !reward || !txid ||
       !signature || pid !== PLACEMENT_ID ||
-      type !== "shortlink" || status !== "completed"
+     type !== "shortlink" || (status && status !== "completed")
     ) {
       return res.status(400).send("Invalid postback");
     }
