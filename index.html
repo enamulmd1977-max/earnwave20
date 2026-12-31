@@ -400,6 +400,8 @@ tg?.expand();
 
 const user = tg?.initDataUnsafe?.user;
  console.log("Telegram user:", user);
+ console.log("Telegram initData exists:", !!tg?.initData);
+console.log("Telegram WebApp exists:", !!tg);
 const botUsername = "earnwave20_bot";
 
 document.getElementById("username").textContent =
