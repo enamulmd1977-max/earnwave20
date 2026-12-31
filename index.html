@@ -841,7 +841,54 @@ async function submitWithdrawal() {
     block: "center"
   });
 }
+async function openAdsLabTasks() {
+  const page = document.getElementById("adsLabPage");
+  const list = document.getElementById("adsLabTaskList");
 
+  page.style.display = "block";
+  list.textContent = "Loading AdsLab tasks...";
+
+  const initData = window.Telegram?.WebApp?.initData;
+
+  if (!initData) {
+    list.textContent = "Please open EarnWave through Telegram.";
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/shortlink-tasks", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ initData })
+    });
+
+    const result = await response.json();
+
+    console.log("AdsLab task response:", result);
+
+    if (!response.ok || !result.ok) {
+      list.textContent = result.error || "Tasks could not load.";
+      return;
+    }
+
+    if (!result.tasks || result.tasks.length === 0) {
+      list.textContent = "No Shortlink tasks available right now.";
+      return;
+    }
+
+    list.textContent = "Tasks loaded: " + result.tasks.length;
+
+  } catch (error) {
+    console.error("AdsLab error:", error);
+    list.textContent = "Connection error. Please try again.";
+  }
+}
+
+function closeAdsLabTasks() {
+  document.getElementById("adsLabPage").style.display = "none";
+}
 </script>
 </body>
 </html>
