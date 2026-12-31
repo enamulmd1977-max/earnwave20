@@ -877,8 +877,9 @@ async function openAdsLabTasks() {
   const page = document.getElementById("adsLabPage");
   const list = document.getElementById("adsLabTaskList");
 
-  page.style.display = "block";
-  list.textContent = "Loading AdsLab tasks...";
+ document.body.classList.add("ads-open");
+page.style.display = "block";
+list.textContent = "Loading AdsLab tasks...";
 
   const initData = window.Telegram?.WebApp?.initData;
 
