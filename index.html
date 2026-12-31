@@ -223,6 +223,32 @@ body.withdraw-open #withdrawPage { display:block !important; position:fixed; ins
 .withdraw-field { width:100%; padding:15px; margin:8px 0 15px; border-radius:13px; border:1px solid #344765; background:#101e33; color:white; font-size:16px; outline:none; }
 .withdraw-hint { color:#a9bad1; font-size:12px; line-height:1.5; margin-top:-7px; margin-bottom:14px; }
 .withdraw-info { padding:13px; border-radius:14px; background:#10263a; border:1px solid #24516a; color:#cdefff; font-size:13px; margin:14px 0; }
+ body.ads-open > header,
+body.ads-open > .welcome,
+body.ads-open > h2,
+body.ads-open > .wallet,
+body.ads-open > .stats,
+body.ads-open > .section-title,
+body.ads-open > .actions,
+body.ads-open > #walletPage,
+body.ads-open > #withdrawPage,
+body.ads-open > #taskListPage,
+body.ads-open > #taskDetailsPage,
+body.ads-open > .referral,
+body.ads-open > .notice,
+body.ads-open > nav {
+  display: none !important;
+}
+
+body.ads-open #adsLabPage {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow-y: auto;
+  width: 100%;
+  background: #080f20;
+}
  </style>
 </head>
 <body>
