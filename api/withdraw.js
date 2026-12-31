@@ -1,12 +1,12 @@
 
-import crypto from "crypto";
+import crypto from "node:crypto";
 
 function verifyTelegram(initData) {
   if (!initData || !process.env.BOT_TOKEN) return null;
 
   const params = new URLSearchParams(initData);
   const hash = params.get("hash");
-  if (!hash) return null;
+  if (!hash || !/^[a-f0-9]{64}$/i.test(hash)) return null;
 
   params.delete("hash");
 
@@ -15,13 +15,13 @@ function verifyTelegram(initData) {
     .map(([key, value]) => `${key}=${value}`)
     .join("\n");
 
-  const secretKey = crypto
+  const secret = crypto
     .createHmac("sha256", "WebAppData")
     .update(process.env.BOT_TOKEN)
     .digest();
 
   const calculatedHash = crypto
-    .createHmac("sha256", secretKey)
+    .createHmac("sha256", secret)
     .update(dataCheckString)
     .digest("hex");
 
@@ -33,12 +33,14 @@ function verifyTelegram(initData) {
   }
 
   const authDate = Number(params.get("auth_date"));
-  if (!authDate || Math.floor(Date.now() / 1000) - authDate > 300) {
+  const now = Math.floor(Date.now() / 1000);
+
+  if (!authDate || now - authDate > 300 || authDate > now + 30) {
     return null;
   }
 
   try {
-    return JSON.parse(params.get("user"));
+    return JSON.parse(params.get("user") || "{}");
   } catch {
     return null;
   }
@@ -75,19 +77,22 @@ async function supabaseRequest(path, options = {}) {
 }
 
 async function createWithdrawal(req, res, user) {
-  const { amount, method, accountDetails } = req.body;
-
+  const { amount, method, accountDetails } = req.body || {};
   const value = Number(amount);
+  const details = String(accountDetails || "").trim();
 
-  if (!Number.isFinite(value) || value < 50 || value > 500 || !/^\d+(\.\d{1,2})?$/.test(String(amount))) {
+  if (
+    !Number.isFinite(value) ||
+    value < 50 ||
+    value > 500 ||
+    !/^\d+(\.\d{1,2})?$/.test(String(amount))
+  ) {
     return res.status(400).json({ ok: false, error: "Invalid withdrawal amount" });
   }
 
   if (!["bkash", "nagad", "binance"].includes(method)) {
     return res.status(400).json({ ok: false, error: "Invalid payment method" });
   }
-
-  const details = String(accountDetails || "").trim();
 
   if (
     (["bkash", "nagad"].includes(method) && !/^01[3-9]\d{8}$/.test(details)) ||
@@ -110,7 +115,12 @@ async function createWithdrawal(req, res, user) {
 
   if (process.env.ADMIN_TELEGRAM_ID) {
     try {
-      const notification = `New withdrawal request\nUser: ${user.id}\nAmount: ৳${value}\nMethod: ${method}\nAccount: ${details}`;
+      const notification =
+        `New Withdrawal Request\n` +
+        `User: ${user.id}\n` +
+        `Amount: ৳${value.toFixed(2)}\n` +
+        `Method: ${method}\n` +
+        `Account: ${details}`;
 
       const telegramResponse = await fetch(
         `https://api.telegram.org/bot${process.env.BOT_TOKEN}/sendMessage`,
@@ -150,9 +160,12 @@ async function processWithdrawalAction(req, res, user) {
     return res.status(403).json({ ok: false, error: "Admin access required" });
   }
 
-  const { withdrawalId, action } = req.body;
+  const { withdrawalId, action } = req.body || {};
 
-  if (!/^\d+$/.test(String(withdrawalId)) || !["approve", "reject"].includes(action)) {
+  if (
+    !/^\d+$/.test(String(withdrawalId)) ||
+    !["approve", "reject"].includes(action)
+  ) {
     return res.status(400).json({ ok: false, error: "Invalid request" });
   }
 
@@ -177,7 +190,10 @@ export default async function handler(req, res) {
     const user = verifyTelegram(initData);
 
     if (!user || !user.id) {
-      return res.status(401).json({ ok: false, error: "Invalid or expired Telegram session" });
+      return res.status(401).json({
+        ok: false,
+        error: "Invalid or expired Telegram session"
+      });
     }
 
     const action = String(req.query.action || "create");
