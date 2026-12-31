@@ -824,25 +824,7 @@ async function submitWithdrawal() {
     block: "center"
   });
 }
- function openBitcoTasks() {
-  const tg = window.Telegram?.WebApp;
-  const user = tg?.initDataUnsafe?.user;
 
-  if (!tg?.initData || !user?.id) {
-    showMessage("Please open EarnWave through Telegram.");
-    return;
-  }
-
-  const apiKey = "3padok2v73vb7tjydue2ne6jr5wdqz";
-  const offerwallUrl =
-    `https://bitcotasks.com/offerwall/${apiKey}/${user.id}`;
-
-  if (tg.openLink) {
-    tg.openLink(offerwallUrl);
-  } else {
-    window.open(offerwallUrl, "_blank");
-  }
-}
 </script>
 </body>
 </html>
