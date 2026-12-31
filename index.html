@@ -396,6 +396,16 @@ body.withdraw-open #withdrawPage { display:block !important; position:fixed; ins
  <button onclick="openWalletPage()">
     <span>💳</span>Wallet
   </button>
+<div id="adsLabPage" style="display:none; padding:20px; background:#080f20; min-height:100vh; color:white;">
+  <button onclick="closeAdsLabTasks()" style="padding:10px 18px; border:0; border-radius:10px; margin-bottom:20px;">
+    ← Back to Dashboard
+  </button>
+
+  <h2>🔗 AdsLab Shortlink Tasks</h2>
+  <div id="adsLabTaskList" style="margin-top:20px;">
+    Loading tasks...
+  </div>
+</div>
 </nav>
 
 <script>
