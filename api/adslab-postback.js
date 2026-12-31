@@ -88,20 +88,20 @@ export default async function handler(req, res) {
 
     const result = await response.text();
 
-    if (!response.ok) {
-      console.error("AdsLab Supabase error:", result);
-      return res.status(500).send("Reward processing failed");
-    }
+   if (!response.ok) {
+  console.error("AdsLab Supabase error:", result);
+  return res.status(500).send("Reward processing failed");
+}
 
-   console.log("AdsLab RPC result:", result);
+console.log("AdsLab RPC result:", result);
 
 return res.status(200).json({
   success: true,
   supabase_response: result
 });
 
-  } catch (error) {
-    console.error("AdsLab postback error:", error);
-    return res.status(500).send("Server error");
-  }
+} catch (error) {
+  console.error("AdsLab postback error:", error);
+  return res.status(500).send("Server error");
+}
 }
