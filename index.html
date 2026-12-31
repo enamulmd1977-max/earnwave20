@@ -878,7 +878,51 @@ async function openAdsLabTasks() {
       return;
     }
 
-    list.textContent = "Tasks loaded: " + result.tasks.length;
+  list.innerHTML = "";
+
+result.tasks.forEach(task => {
+  const card = document.createElement("div");
+
+  card.style.cssText = `
+    background:#14213d;
+    padding:16px;
+    margin-bottom:14px;
+    border-radius:14px;
+    color:white;
+  `;
+
+  const title = document.createElement("h3");
+  title.textContent = task.title || "Shortlink Task";
+
+  const description = document.createElement("p");
+  description.textContent = task.description || "";
+
+  const reward = document.createElement("p");
+  reward.textContent = "Reward: $" + Number(task.reward_usd || task.reward || 0).toFixed(4);
+
+  const remaining = document.createElement("p");
+  remaining.textContent = "Remaining Visits: " + Number(task.remainingVisits || 0);
+
+  const start = document.createElement("button");
+  start.textContent = "Start Task";
+  start.style.cssText = `
+    background:#00c853;
+    color:white;
+    border:0;
+    padding:12px 20px;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+  `;
+
+  start.onclick = () => {
+    if (!task.url) return;
+    window.open(task.url, "_blank");
+  };
+
+  card.append(title, description, reward, remaining, start);
+  list.appendChild(card);
+});
 
   } catch (error) {
     console.error("AdsLab error:", error);
