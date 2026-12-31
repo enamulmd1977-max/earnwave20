@@ -530,9 +530,13 @@ function openWalletPage() {
 async function refreshWallet() {
   try {
     const res = await fetch("/api/me", {
+      method: "POST",
       headers: {
-        "Authorization": "Bearer " + tg.initData
-      }
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        initData: tg.initData
+      })
     });
 
     const data = await res.json();
@@ -542,11 +546,13 @@ async function refreshWallet() {
       const earned = Number(data.user.total_earned || 0).toFixed(2);
 
       document.getElementById("balance").textContent = balance;
-      document.getElementById("earned").textContent = earned;
       document.getElementById("walletBalance").textContent = balance;
-      const withdrawBalance = document.getElementById("withdrawPageBalance");
-      if (withdrawBalance) withdrawBalance.textContent = balance;
       document.getElementById("walletEarned").textContent = earned;
+
+      const withdrawBalance = document.getElementById("withdrawPageBalance");
+      if (withdrawBalance) {
+        withdrawBalance.textContent = balance;
+      }
     }
   } catch (error) {
     console.error("Wallet refresh error:", error);
