@@ -1009,6 +1009,33 @@ function closeAdsLabTasks() {
   document.body.classList.remove("ads-open");
   document.getElementById("adsLabPage").style.display = "none";
 }
+ let currentMinWithdraw = 50;
+let currentMaxWithdraw = 500;
+
+async function loadUserWithdrawLimits() {
+  const response = await fetch("/api/withdraw-settings", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ initData: tg?.initData })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.ok) {
+    throw new Error("Withdrawal settings load failed");
+  }
+
+  currentMinWithdraw = Number(data.settings.min_withdraw);
+  currentMaxWithdraw = Number(data.settings.max_withdraw);
+
+  const input = document.getElementById("withdrawAmount");
+  input.min = currentMinWithdraw;
+  input.max = currentMaxWithdraw;
+  input.placeholder = `Minimum ৳${currentMinWithdraw}`;
+
+  document.getElementById("withdrawLimitInfo").textContent =
+    `ⓘ Minimum withdrawal: ৳${currentMinWithdraw} · Maximum: ৳${currentMaxWithdraw}`;
+}
 </script>
 <script>
 new MutationObserver(function(){document.getElementById('earnedStat').textContent=document.getElementById('earned').textContent}).observe(document.getElementById('earned'),{childList:true,characterData:true,subtree:true});
