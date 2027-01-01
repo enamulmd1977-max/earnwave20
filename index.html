@@ -857,6 +857,7 @@ if (tg.initDataUnsafe?.user?.id === 8920712918) {
   })();
 }
 async function submitWithdrawal() {
+ await loadUserWithdrawLimits();
   const amount = document.getElementById("withdrawAmount").value;
   const method = document.getElementById("withdrawMethod").value;
   const accountDetails = document.getElementById("withdrawAccount").value.trim();
