@@ -47,13 +47,30 @@ input{
 <div class="value">--</div>
 </div>
 
+
 <div class="card">
-<h3>🎯 Campaign Management</h3>
-<input id="taskTitle" placeholder="Task Title">
-<input id="taskDescription" placeholder="Task Description">
-<input id="taskReward" type="number" placeholder="Reward Amount">
-<button onclick="addCampaign()">Add Campaign</button>
+  <h3>🎯 Task Management</h3>
+
+  <label>Task Title</label>
+  <input id="taskTitle" placeholder="Task Title">
+
+  <label>Task Description</label>
+  <textarea id="taskDescription" placeholder="Task Description"
+    style="width:100%;height:90px;padding:12px;margin:8px 0;border-radius:8px;background:#0b172b;color:white;"></textarea>
+
+  <label>Task Reward (৳)</label>
+  <input id="taskReward" type="number" placeholder="Reward Amount">
+
+  <label>Task Link</label>
+  <input id="taskLink" type="url" placeholder="https://example.com">
+
+  <label>Task Image / Screenshot / Excel / PDF</label>
+  <input id="taskFile" type="file"
+    accept="image/jpeg,image/png,image/webp,.xls,.xlsx,.csv,.pdf">
+
+  <button onclick="addCampaign()">Upload Task</button>
 </div>
+
 
 <div class="card">
 <h3>📺 Advertisement Management</h3>
