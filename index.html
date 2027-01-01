@@ -270,6 +270,28 @@ nav button.active,.ref-link{color:#3EE6A0}
 .withdraw-method.selected{border-color:#3EE6A0;background:#14352A}
 #taskListPage,#taskDetailsPage,#walletPage,#withdrawPage,body.task-open #taskListPage,body.wallet-open #walletPage{background-color:#07140F}
 </style>
+<style>
+/* task rows */
+#campaignList>.action{display:grid;grid-template-columns:40px 1fr auto;column-gap:12px;align-items:center;margin-bottom:10px}
+#campaignList>.action::before,#adsLabTaskList>div::before{content:"$";width:40px;height:40px;border-radius:12px;background:#3EE6A0;color:#06281C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+#campaignList>.action::before{grid-row:1/3}
+#campaignList>.action strong{grid-column:2;grid-row:1}
+#campaignList>.action p{grid-column:2;grid-row:2}
+#campaignList>.action p:last-child{grid-column:3;grid-row:1/3;color:#3EE6A0;font-size:15px;font-weight:800;margin:0}
+#adsLabTaskList>div{background:#0F231B!important;border:1px solid #1E3D30!important;border-radius:16px!important;padding:16px!important;margin-bottom:12px;color:#F2FBF7!important}
+#adsLabTaskList>div::before{margin-bottom:10px}
+#adsLabTaskList button{background:#3EE6A0!important;color:#06281C!important;border:0;border-radius:12px;padding:12px;width:100%;font-weight:800}
+</style>
+<style>
+/* green inner pages */
+#walletPage,#withdrawPage,body.withdraw-open #withdrawPage,#taskListPage,#taskDetailsPage,#adsLabPage{background:#07140F!important}
+#walletPage>button,#withdrawPage>button,#taskListPage>button,#taskDetailsPage>button:first-child,#adsLabPage>button{background:#0F231B!important;color:#F2FBF7!important;border:1px solid #1E3D30!important;border-radius:12px!important;padding:12px 16px!important}
+#startTaskBtn{background:#3EE6A0;color:#06281C;font-weight:800}
+.withdraw-method .method-icon{width:40px;height:40px;margin:0 auto 8px;border-radius:12px;background:#1E3D30;color:#F2FBF7;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.withdraw-method.selected .method-icon{background:#3EE6A0;color:#06281C}
+.withdraw-info,#withdrawalHistory>*{background:#0F231B!important;border:1px solid #1E3D30!important;border-radius:14px;color:#F2FBF7!important}
+#withdrawalHistory>*{padding:14px;margin-bottom:10px}
+</style>
 </head>
 <body>
 
@@ -375,9 +397,9 @@ nav button.active,.ref-link{color:#3EE6A0}
   </div>
   <h3 style="font-size:17px;margin:22px 0 10px;">Select Payment Method</h3>
   <div class="withdraw-methods">
-    <button type="button" class="withdraw-method selected" data-method="bkash" onclick="selectWithdrawMethod('bkash')"><span class="method-icon">💗</span><strong>bKash</strong></button>
-    <button type="button" class="withdraw-method" data-method="nagad" onclick="selectWithdrawMethod('nagad')"><span class="method-icon">🟠</span><strong>Nagad</strong></button>
-    <button type="button" class="withdraw-method" data-method="binance" onclick="selectWithdrawMethod('binance')"><span class="method-icon">🟡</span><strong>Binance<br>USDT</strong></button>
+    <button type="button" class="withdraw-method selected" data-method="bkash" onclick="selectWithdrawMethod('bkash')"><span class="method-icon">b</span><strong>bKash</strong></button>
+    <button type="button" class="withdraw-method" data-method="nagad" onclick="selectWithdrawMethod('nagad')"><span class="method-icon">N</span><strong>Nagad</strong></button>
+    <button type="button" class="withdraw-method" data-method="binance" onclick="selectWithdrawMethod('binance')"><span class="method-icon">₮</span><strong>Binance<br>USDT</strong></button>
   </div>
   <input type="hidden" id="withdrawMethod" value="bkash">
   <label for="withdrawAmount">Enter Amount (৳)</label>
@@ -752,7 +774,7 @@ card.onclick = () => openTaskPage(task);
 
       const reward = document.createElement("p");
       reward.textContent =
-        "Reward: ৳" + Number(task.reward || 0).toFixed(2);
+        "+৳" + Number(task.reward || 0).toFixed(2);
 
       card.append(title, description, reward);
       list.appendChild(card);
@@ -951,7 +973,7 @@ result.tasks.forEach(task => {
   description.textContent = task.description || "";
 
   const reward = document.createElement("p");
-  reward.textContent = "Reward: $" + Number(task.reward_usd || task.reward || 0).toFixed(4);
+  reward.textContent = "+$" + Number(task.reward_usd || task.reward || 0).toFixed(4);
 
   const remaining = document.createElement("p");
   remaining.textContent = "Remaining Visits: " + Number(task.remainingVisits || 0);
