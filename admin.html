@@ -195,7 +195,8 @@ async function saveWithdrawLimits() {
 }
 
 loadAdmin();
- loadWithdrawals();async function processWithdrawal(id, action) {
+loadWithdrawals();
+loadWithdrawLimits();async function processWithdrawal(id, action) {
   const confirmText = action === "approve"
     ? "পেমেন্ট সম্পন্ন হয়েছে নিশ্চিত?"
     : "এই Withdrawal Reject করতে চাও?";
