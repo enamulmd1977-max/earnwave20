@@ -672,9 +672,17 @@ function closeWalletPage() {
 }
 
 function openWithdrawForm() { openWithdrawPage(); }
-function openWithdrawPage() {
+async function openWithdrawPage() {
   document.body.classList.add("withdraw-open");
   document.getElementById("withdrawPage").style.display = "block";
+
+  try {
+    await loadUserWithdrawLimits();
+  } catch (error) {
+    showMessage("Withdrawal settings load failed. Please try again.");
+    console.error(error);
+  }
+
   refreshWallet();
   loadWithdrawalHistory();
 }
