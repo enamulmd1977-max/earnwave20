@@ -118,6 +118,82 @@ async function loadAdmin() {
   }
 }
 
+async function loadWithdrawLimits() {
+  try {
+    const response = await fetch("/api/admin-settings", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        initData: tg?.initData,
+        action: "load"
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+      alert(data.error || "Settings load failed");
+      return;
+    }
+
+    document.getElementById("minWithdraw").value =
+      data.settings.min_withdraw;
+
+    document.getElementById("maxWithdraw").value =
+      data.settings.max_withdraw;
+
+  } catch (error) {
+    alert("Settings load error");
+  }
+}
+
+async function saveWithdrawLimits() {
+  const minWithdraw = Number(
+    document.getElementById("minWithdraw").value
+  );
+
+  const maxWithdraw = Number(
+    document.getElementById("maxWithdraw").value
+  );
+
+  if (
+    !Number.isFinite(minWithdraw) ||
+    !Number.isFinite(maxWithdraw) ||
+    minWithdraw <= 0 ||
+    maxWithdraw < minWithdraw
+  ) {
+    alert("সঠিক Minimum ও Maximum Amount দিন");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admin-settings", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        initData: tg?.initData,
+        action: "save",
+        minWithdraw,
+        maxWithdraw
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+      alert(data.error || "Settings save failed");
+      return;
+    }
+
+    alert("Withdrawal Limits সফলভাবে Save হয়েছে!");
+
+    await loadWithdrawLimits();
+
+  } catch (error) {
+    alert("Settings save error");
+  }
+}
+
 loadAdmin();
  loadWithdrawals();async function processWithdrawal(id, action) {
   const confirmText = action === "approve"
