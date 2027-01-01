@@ -77,18 +77,38 @@ async function supabaseRequest(path, options = {}) {
 }
 
 async function createWithdrawal(req, res, user) {
-  const { amount, method, accountDetails } = req.body || {};
-  const value = Number(amount);
-  const details = String(accountDetails || "").trim();
 
-  if (
-    !Number.isFinite(value) ||
-    value < 50 ||
-    value > 500 ||
-    !/^\d+(\.\d{1,2})?$/.test(String(amount))
-  ) {
-    return res.status(400).json({ ok: false, error: "Invalid withdrawal amount" });
-  }
+const { amount, method, accountDetails } = req.body || {};
+const value = Number(amount);
+const details = String(accountDetails || "").trim();
+
+// Load current withdrawal limits from Supabase
+const settings = await supabaseRequest(
+  "app_settings?id=eq.1&select=min_withdraw,max_withdraw"
+);
+
+if (!settings || !settings.length) {
+  return res.status(500).json({
+    ok: false,
+    error: "Withdrawal settings not found"
+  });
+}
+
+const minWithdraw = Number(settings[0].min_withdraw);
+const maxWithdraw = Number(settings[0].max_withdraw);
+
+if (
+  !Number.isFinite(value) ||
+  value < minWithdraw ||
+  value > maxWithdraw ||
+  !/^\d+(\.\d{1,2})?$/.test(String(amount))
+) {
+  return res.status(400).json({
+    ok: false,
+    error: `Withdrawal amount must be between ${minWithdraw} and ${maxWithdraw}`
+  });
+}
+
 
   if (!["bkash", "nagad", "binance"].includes(method)) {
     return res.status(400).json({ ok: false, error: "Invalid payment method" });
