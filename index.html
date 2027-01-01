@@ -875,10 +875,17 @@ async function submitWithdrawal() {
     }
   }
 
-  if (!amount || Number(amount) < 50 || Number(amount) > 500 || !accountDetails) {
-    showMessage("Amount and account details required.");
-    return;
-  }
+ if (
+  !amount ||
+  Number(amount) < currentMinWithdraw ||
+  Number(amount) > currentMaxWithdraw ||
+  !accountDetails
+) {
+  showMessage(
+    `Amount must be between ৳${currentMinWithdraw} and ৳${currentMaxWithdraw}, and account details are required.`
+  );
+  return;
+}
 
   if (!initData) {
     showMessage("Please open through Telegram.");
