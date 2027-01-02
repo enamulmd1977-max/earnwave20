@@ -380,11 +380,134 @@ async function addCampaign() {
     button.textContent = "Upload Task";
   }
 }
+async function loadPendingSubmissions() {
+  const list = document.getElementById("pendingTaskList");
 
+  list.textContent = "Loading submissions...";
+
+  try {
+    const response = await fetch("/api/admin-campaigns", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        initData: tg?.initData,
+        action: "list_submissions"
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Could not load submissions");
+    }
+
+    list.innerHTML = "";
+
+    if (!result.submissions.length) {
+      list.textContent = "No pending submissions.";
+      return;
+    }
+
+    result.submissions.forEach(item => {
+      const card = document.createElement("div");
+      card.style.padding = "12px";
+      card.style.margin = "10px 0";
+      card.style.border = "1px solid #334";
+      card.style.borderRadius = "10px";
+
+      const title = document.createElement("h4");
+      title.textContent = item.campaigns?.title || "Task";
+
+      const user = document.createElement("p");
+      user.textContent =
+        "User: " + (item.users?.username || item.users?.first_name || item.user_id);
+
+      const reward = document.createElement("p");
+      reward.textContent = "Reward: ৳" + Number(item.reward).toFixed(2);
+
+      const proof = document.createElement("p");
+      proof.textContent = "Proof: " + (item.proof_text || "No text proof");
+
+      card.append(title, user, reward, proof);
+
+      if (item.signed_proof_url) {
+        const image = document.createElement("a");
+        image.href = item.signed_proof_url;
+        image.textContent = "View Screenshot";
+        image.target = "_blank";
+        image.rel = "noopener noreferrer";
+        image.style.display = "block";
+        card.appendChild(image);
+      }
+
+      const approve = document.createElement("button");
+      approve.textContent = "Approve";
+      approve.onclick = () => reviewTaskSubmission(item.id, "approve");
+
+      const reject = document.createElement("button");
+      reject.textContent = "Reject";
+      reject.style.marginLeft = "8px";
+      reject.onclick = () => reviewTaskSubmission(item.id, "reject");
+
+      card.append(approve, reject);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = error.message;
+  }
+}
+
+async function reviewTaskSubmission(id, action) {
+  let note = "";
+
+  if (action === "reject") {
+    note = prompt("Reject করার কারণ লিখুন:");
+
+    if (note === null || !note.trim()) {
+      alert("Reject করার কারণ লিখতে হবে।");
+      return;
+    }
+  }
+
+  if (!confirm(action === "approve"
+    ? "এই Task Approve করবেন?"
+    : "এই Task Reject করবেন?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admin-campaigns", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        initData: tg?.initData,
+        action: "review_submission",
+        submissionId: id,
+        reviewAction: action,
+        note
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Review failed");
+    }
+
+    alert(action === "approve" ? "Task Approved!" : "Task Rejected!");
+    loadPendingSubmissions();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
 </script>
-</body>
-</html>
-
 </body>
 </html>
 
