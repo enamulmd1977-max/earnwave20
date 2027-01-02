@@ -648,10 +648,9 @@ async function refreshWallet() {
       const balance = Number(data.user.balance || 0).toFixed(2);
       const earned = Number(data.user.total_earned || 0).toFixed(2);
 
-      document.getElementById("balance").textContent = balance;
-      document.getElementById("walletBalance").textContent = balance;
-      document.getElementById("walletEarned").textContent = earned;
-
+     document.getElementById("balance").textContent = balance;
+document.getElementById("walletBalance").textContent = balance;
+document.getElementById("walletEarned").textContent = earned;
       const withdrawBalance = document.getElementById("withdrawPageBalance");
       if (withdrawBalance) {
         withdrawBalance.textContent = balance;
