@@ -89,7 +89,7 @@ export default async function handler(req, res) {
     }
 
     const userResponse = await fetch(
-      `${supabaseUrl}/rest/v1/users?id=eq.${user.id}&select=id,first_name,username,balance,total_earned`,
+      `${supabaseUrl}/rest/v1/users?id=eq.${user.id}&select=id,first_name,username,balance,pending_balance,total_earned`,
       {
         headers: {
           apikey: supabaseKey,
