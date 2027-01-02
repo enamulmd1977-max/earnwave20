@@ -1,3 +1,4 @@
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -12,7 +13,7 @@ export default async function handler(req, res) {
     }
 
     const response = await fetch(
-      `${supabaseUrl}/rest/v1/campaigns?active=eq.true&select=id,title,ad_type,description,reward&order=id.desc`,
+      `${supabaseUrl}/rest/v1/campaigns?active=eq.true&select=id,title,ad_type,description,reward,task_link,image_url,file_url,file_name,file_type&order=id.desc`,
       {
         headers: {
           apikey: supabaseKey,
