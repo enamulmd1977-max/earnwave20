@@ -753,7 +753,10 @@ function closeTaskListPage() {
   document.getElementById("taskDetailsPage").style.display = "none";
 }
 
+
 function openTaskPage(task) {
+  window.currentTask = task;
+
   document.getElementById("taskListPage").style.display = "none";
   document.getElementById("taskDetailsPage").style.display = "block";
 
@@ -763,7 +766,51 @@ function openTaskPage(task) {
 
   document.getElementById("detailReward").textContent =
     "Reward: ৳" + Number(task.reward || 0).toFixed(2);
+
+  const linkArea = document.getElementById("detailTaskLink");
+  linkArea.innerHTML = "";
+
+  if (task.task_link) {
+    const link = document.createElement("a");
+    link.href = task.task_link;
+    link.textContent = "🔗 Open Task Link";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.color = "#55b8ff";
+    linkArea.appendChild(link);
+  }
+
+  const fileArea = document.getElementById("detailTaskFile");
+  fileArea.innerHTML = "";
+
+  if (task.image_url) {
+    const image = document.createElement("img");
+    image.src = task.image_url;
+    image.style.maxWidth = "100%";
+    image.style.maxHeight = "220px";
+    fileArea.appendChild(image);
+  }
+
+  if (task.file_url) {
+    const fileLink = document.createElement("a");
+    fileLink.href = task.file_url;
+    fileLink.textContent = "📎 " + (task.file_name || "Download Task File");
+    fileLink.target = "_blank";
+    fileLink.rel = "noopener noreferrer";
+    fileLink.style.display = "block";
+    fileLink.style.color = "#55b8ff";
+    fileArea.appendChild(fileLink);
+  }
+
+  document.getElementById("startTaskBtn").onclick = () => {
+    if (task.task_link) {
+      window.open(task.task_link, "_blank", "noopener,noreferrer");
+    } else {
+      alert("এই Task-এর কোনো Link দেওয়া হয়নি।");
+    }
+  };
 }
+
 
 function closeTaskPage() {
   document.getElementById("taskDetailsPage").style.display = "none";
