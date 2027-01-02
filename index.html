@@ -755,6 +755,81 @@ function closeTaskListPage() {
 
 
 function openTaskPage(task) {
+ 
+async function submitTaskProof() {
+  const task = window.currentTask;
+
+  if (!task || !task.id) {
+    alert("Task পাওয়া যায়নি। আবার Task খুলুন।");
+    return;
+  }
+
+  const proofText = document.getElementById("taskProofText").value.trim();
+  const file = document.getElementById("taskProofFile").files[0];
+
+  if (!proofText && !file) {
+    alert("Screenshot অথবা Proof Description দিন।");
+    return;
+  }
+
+  if (file && file.size > 3 * 1024 * 1024) {
+    alert("Screenshot সর্বোচ্চ 3 MB হতে পারবে।");
+    return;
+  }
+
+  let fileBase64 = null;
+
+  if (file) {
+    fileBase64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const button = document.getElementById("submitTaskProofBtn");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const response = await fetch("/api/campaigns", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        initData: tg?.initData,
+        campaignId: task.id,
+        proofText,
+        fileName: file?.name || null,
+        mimeType: file?.type || null,
+        fileBase64
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      alert(result.error || "Proof submission failed");
+      return;
+    }
+
+    alert("Proof জমা হয়েছে! Admin Approval-এর জন্য Pending থাকবে।");
+
+    document.getElementById("taskProofText").value = "";
+    document.getElementById("taskProofFile").value = "";
+
+  } catch (error) {
+    console.error("Proof submission error:", error);
+    alert("Server connection error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Proof";
+  }
+}
+
   window.currentTask = task;
 
   document.getElementById("taskListPage").style.display = "none";
