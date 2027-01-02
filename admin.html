@@ -288,43 +288,94 @@ loadWithdrawLimits();async function processWithdrawal(id, action) {
     box.innerHTML = "<p>Connection error loading requests.</p>";
   }
 }
+
 async function addCampaign() {
   const title = document.getElementById("taskTitle").value.trim();
   const description = document.getElementById("taskDescription").value.trim();
   const reward = Number(document.getElementById("taskReward").value);
+  const taskLink = document.getElementById("taskLink").value.trim();
+  const file = document.getElementById("taskFile").files[0];
 
   if (!title || !description || !Number.isFinite(reward) || reward <= 0) {
-    alert("সব তথ্য সঠিকভাবে পূরণ করুন");
+    alert("Task Title, Description ও Reward সঠিকভাবে দিন");
     return;
   }
+
+  if (taskLink) {
+    try {
+      const parsed = new URL(taskLink);
+      if (!["https:", "http:"].includes(parsed.protocol)) throw new Error();
+    } catch {
+      alert("সঠিক Task Link দিন");
+      return;
+    }
+  }
+
+  if (file && file.size > 3 * 1024 * 1024) {
+    alert("ফাইলের সাইজ সর্বোচ্চ 3 MB হতে পারবে");
+    return;
+  }
+
+  let fileBase64 = null;
+
+  if (file) {
+    fileBase64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const button = document.querySelector(
+    'button[onclick="addCampaign()"]'
+  );
+
+  button.disabled = true;
+  button.textContent = "Uploading...";
 
   try {
     const response = await fetch("/api/admin-campaigns", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({
         initData: tg?.initData,
         title,
         description,
-        reward
+        reward,
+        taskLink,
+        fileName: file?.name || null,
+        mimeType: file?.type || null,
+        fileBase64
       })
     });
 
     const result = await response.json();
 
     if (!response.ok || !result.ok) {
-      alert(result.error || "Task save failed");
+      alert(result.error || "Task upload failed");
       return;
     }
 
-    alert("Task successfully added!");
+    alert("Task successfully uploaded!");
+
     document.getElementById("taskTitle").value = "";
     document.getElementById("taskDescription").value = "";
     document.getElementById("taskReward").value = "";
+    document.getElementById("taskLink").value = "";
+    document.getElementById("taskFile").value = "";
+
   } catch (error) {
-    alert("Server error. Please try again.");
+    console.error(error);
+    alert("Server connection error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Upload Task";
   }
 }
+
 </script>
 </body>
 </html>
