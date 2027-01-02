@@ -968,7 +968,8 @@ async function loadCampaigns() {
         fileLink.style.marginTop = "10px";
         card.appendChild(fileLink);
       }
-
+card.style.cursor = "pointer";
+card.onclick = () => openTaskPage(task);
       list.appendChild(card);
     });
 
