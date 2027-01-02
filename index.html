@@ -425,6 +425,7 @@ nav button.active,.ref-link{color:#3EE6A0}
   </div>
 </div>
 
+
 <div id="taskDetailsPage" style="display:none; padding:20px; background:#080f20; min-height:100vh; color:white;">
   <button onclick="closeTaskPage()" style="padding:10px 18px; border:0; border-radius:10px; margin-bottom:20px;">
     ← Back
@@ -434,10 +435,38 @@ nav button.active,.ref-link{color:#3EE6A0}
   <p id="detailDescription" style="margin-top:15px;">Task Description</p>
   <h3 id="detailReward" style="margin-top:20px;">Reward: ৳0</h3>
 
+  <div id="detailTaskLink" style="margin-top:15px;"></div>
+  <div id="detailTaskFile" style="margin-top:15px;"></div>
+
   <button id="startTaskBtn" style="margin-top:25px; padding:14px; width:100%; border:0; border-radius:10px;">
     Start Task
   </button>
+
+  <hr style="margin:25px 0; border-color:#26344d;">
+
+  <h3>Submit Your Proof</h3>
+  <p style="color:#aab8d0; margin:10px 0;">
+    কাজ শেষ হলে Screenshot অথবা প্রমাণ জমা দিন।
+  </p>
+
+  <label>Upload Screenshot</label>
+  <input type="file" id="taskProofFile" accept="image/jpeg,image/png,image/webp"
+    style="display:block; width:100%; margin:12px 0; color:white;">
+
+  <label>Proof Description</label>
+  <textarea id="taskProofText" placeholder="আপনার কাজের প্রমাণ সম্পর্কে লিখুন..."
+    style="width:100%; height:100px; padding:12px; margin:10px 0; border-radius:8px; background:#14213a; color:white;"></textarea>
+
+  <button id="submitTaskProofBtn" onclick="submitTaskProof()"
+    style="padding:14px; width:100%; border:0; border-radius:10px; background:#16a36a; color:white; font-weight:bold;">
+    Submit Proof
+  </button>
+
+  <p style="color:#f5c66b; margin-top:12px;">
+    Reward approval না হওয়া পর্যন্ত Pending থাকবে।
+  </p>
 </div>
+
 <h3 class="section-title">Invite Friends</h3>
 <div class="referral">
  <h3>Earn Together!</h3>
