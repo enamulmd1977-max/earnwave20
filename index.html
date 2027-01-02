@@ -747,6 +747,7 @@ function closeTaskPage() {
   document.getElementById("taskDetailsPage").style.display = "none";
   document.getElementById("campaignList").style.display = "block";
 }
+
 async function loadCampaigns() {
   const list = document.getElementById("campaignList");
 
@@ -772,7 +773,7 @@ async function loadCampaigns() {
     result.campaigns.forEach(task => {
       const card = document.createElement("div");
       card.className = "action";
-card.onclick = () => openTaskPage(task);
+
       const title = document.createElement("strong");
       title.textContent = task.title;
 
@@ -785,6 +786,40 @@ card.onclick = () => openTaskPage(task);
         "+৳" + Number(task.reward || 0).toFixed(2);
 
       card.append(title, description, reward);
+
+      if (task.task_link) {
+        const link = document.createElement("a");
+        link.href = task.task_link;
+        link.textContent = "Open Task Link";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.display = "block";
+        link.style.marginTop = "10px";
+        card.appendChild(link);
+      }
+
+      if (task.image_url) {
+        const image = document.createElement("img");
+        image.src = task.image_url;
+        image.alt = task.title;
+        image.style.maxWidth = "100%";
+        image.style.maxHeight = "200px";
+        image.style.objectFit = "contain";
+        image.style.marginTop = "10px";
+        card.appendChild(image);
+      }
+
+      if (task.file_url) {
+        const fileLink = document.createElement("a");
+        fileLink.href = task.file_url;
+        fileLink.textContent = "📎 Download: " + (task.file_name || "Task File");
+        fileLink.target = "_blank";
+        fileLink.rel = "noopener noreferrer";
+        fileLink.style.display = "block";
+        fileLink.style.marginTop = "10px";
+        card.appendChild(fileLink);
+      }
+
       list.appendChild(card);
     });
 
